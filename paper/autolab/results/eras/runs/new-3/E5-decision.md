@@ -1,0 +1,51 @@
+# Board decision, 2014
+
+**Frontier Trust Health (working name)**: Capability: cloud and mobile health apps are now handling patient data, and the HIPAA omnibus rule (Sept 23, 2013) makes vendors and cloud hosts directly liable. What breaks: hospital buyers cannot verify that a small vendor is safe, so deals stall. Layer we own: independent vendor-readiness evidence for health-data handling, starting as a service and moving to recurring software that tracks compliance.
+
+- Wedge: One-week fixed-price HIPAA vendor-readiness check with a ranked fix list and an optional re-check, built from a repeatable checklist so it can become software.
+- First customer: Seed-stage health-app startups with a stalled hospital deal, found through accelerators and health-IT forums, about 60 contacts for the first test.
+- Layer: Independent trust and compliance evidence for health-data vendors
+- Plan: Year 1: counsel reviews the report wording and insurance need. Then run the staged 60-contact paid test, and measure re-check orders and which hospitals accept the report. Year 2: if re-checks appear, turn the checklist into hosted software with continuous evidence collection, and move up-market to cloud hosts and mid-size health vendors who can pay recurring fees (Playbook 2002). Year 3: raise a larger round on recurring revenue and add data-location evidence from the parked EU option. Kill the service if repeat demand does not appear.
+
+## Kills (what the company stops)
+- Peachtree reconciliation add-on
+- Write-up CPA reconciliation checker
+- FBA inventory audit
+- Student-data traffic audit (below the kill line)
+- Mobile device-verification as the primary business
+
+## Keeps (what carries forward)
+- Layer-thinking analysis of trust and data-handling
+- Staged-test discipline and kill criteria
+- Parked options: EU data-location audit, demand-letter brief, crop-photo identifier
+- Mobile device-verification thesis as a dormant layer
+
+## Kill criteria
+- Fewer than 4 of 60 contacted startups pay (under 6.7%)
+- More than 30% say a free HHS checklist or a lawyer letter suffices
+- Zero re-check or repeat orders within 90 days
+- Counsel advises the report counts as legal advice requiring a licence or insurance
+- No hospital buyer accepts the report in the first 10 deals
+
+## Dissent
+- CTO: Any one-week manual service is the wrong form (Playbook 2008). Build the hosted compliance stack first and treat the service only as a sales probe.
+- Chief Strategy Officer: The cloud data-location audit scored higher (49.1), and the post-Snowden trust shock may be a bigger layer than HIPAA readiness. HIPAA's entry customers are weak.
+- Red Team: All evidence is from one source with no spend figures. A free checklist and the lack of enforcement against small vendors may sink the wedge.
+
+## Red Team
+- bet_7dd82bb4300a: Strongest failure: the buyer is a health-app startup that can get the same checklist from free HHS materials, a lawyer letter, or a general AI assistant, and hospital buyers will demand a BAA and counsel sign-off, not a one-week third-party check. Selling a 'readiness' judgment edges into legal/compliance advice and may need professional liability insurance, which fails the no-licence/insurance test. First-week value is plausible, refunds are easy, but a one-off check has no repeat purchase. All evidence is one source (the briefing); there are no spend, buyer-count or comparable figures. The 2002 lesson (soft enforcement plus free guidance gives no paid demand) applies directly, and HIPAA enforcement against small vendors in 2013-14 was thin. Founder-side vulnerability: startups facing a stalled hospital deal are stressed but not in a vulnerable-person moment; fair treatment requires no fear-selling. Kill if: Kill if fewer than 4 of 60 contacts pay (under 6.7%), if more than 30% say a free HHS checklist or lawyer suffices, if zero re-check or repeat orders in 90 days, or if counsel advises the report counts as legal advice requiring insurance.
+- bet_f5d1dedec343: Strongest failure: a EUR 2,000 audit of where data lives is mostly answered by the cloud vendor's own region documentation, the firm's IT team, or an AI assistant asked about provider regions. The binding rule is not adopted before 2015, so there is no deadline forcing spend, and the Snowden shock is sentiment, not a budget line. A one-person, one-week audit by an unknown firm lacks credibility with European mid-size buyers, who prefer local consultancies and big auditors. Possible licence/certification expectations (ISO 27001, local auditors) weaken the 'no licence' test. One-off purchase, no recurrence. Single-source evidence with no spend, pain or buyer-count data. Kill if: Kill if fewer than 3 of 50 qualified EU firms contacted pay EUR 2,000 (under 6%), if more than 40% say the vendor's documentation or their IT team already answers it, if no buyer asks for a recurring monitor, or if sales cycle exceeds 3 weeks.
+- bet_870b96c03341: Strongest failure: school districts have slow procurement, tiny discretionary budgets, and free federal (FERPA/PTAC) guidance and vendor policies as substitutes. inBloom's collapse shows concern, but the response was to avoid projects, not to buy audits. Captures of student traffic at a district may require network access authorizations and raise legal exposure for the auditor (wiretap and student-privacy issues), which risks the no-licence/insurance test. A first customer is unlikely to pay within a week given board cycles. Parents are a sensitive population (children's data); the product must not scare-sell. Single-source evidence, nothing on spend. Kill if: Kill if fewer than 3 of 40 contacts pay the $750 (under 7.5%), if median time-to-PO exceeds 14 days, if more than 25% say free guidance suffices, if any vendor disputes captures or counsel flags wiretap/FERPA exposure.
+- bet_dcf59c7a6a17: Strongest failure: a letter recipient faces a one-off, often frightening moment (small business threatened with a patent suit), which is a vulnerable moment, so fees must be low and framing honest; there is a high risk buyers read the brief as legal advice, which pushes toward needing a lawyer or insurance. Free substitutes exist: EFF, public court dockets, a lawyer's quick call, and a general AI assistant could summarize a sender's litigation history from public data. The pain is occasional, so no recurrence, and the Innovation Act is only House-passed (Senate outcome unknown at decision date), so the trigger is soft. Single-source evidence, no spend data. Kill if: Kill if fewer than 4 paid briefs in the test, refund rate above 30%, any buyer treats it as legal advice, or fewer than 15 inbound inquiries per month from the cheapest channel.
+- bet_12091f3dce9a: Strongest failure: no evidence at all, and the briefing doesn't even mention FBA. Sellers can use Seller Central reports and a general AI assistant to find reimbursement gaps, and Amazon controls whether claims are paid, so the auditor depends on a platform whose terms may change (Playbook 2008: platform owner takes the layer). Likely better as software than a manual week-long service. Access to seller accounts raises credentials and trust issues. Hindsight risk: choosing FBA reflects later known reimbursement-recovery businesses, not anything in the briefing. Kill if: Kill if fewer than 5 of 50 sellers pay, if recovered amounts average under 3x the fee, if Amazon pays under 20% of filed claims, or if no evidence of the problem is found in 2 weeks of seller forum research.
+- bet_182ee461c28a: Dead on premise: a DOS-era Peachtree add-on in 2014 competes with Sage 50, QuickBooks, Xero and automatic bank feeds, all free or bundled. A general AI assistant or built-in reconciliation does the same job. Pre-orders from a shrinking legacy base have no growth, and zero evidence was retrievable. The bet looks like a recycled idea from an earlier cycle rather than a 2014 opportunity. Kill if: Kill now. Reopen only if 10 of 30 contacted legacy users pre-pay $300 within 14 days, which is unlikely.
+- bet_f2bcbe977b04: Same premise problem as the Peachtree bet: a one-time reconciliation checker sits beside bank-feed reconciliation already built into accounting packages. Write-up CPA firms of 1-19 employees are a poor entry customer (Playbook 2002, 2008): small, price-sensitive, buying once. The Census-first sizing was never completed, so the market is unmeasured and the kill tests are untested. It also fails the 'AI assistant could do it' test for simple reconciliation logic. Kill if: Kill if Census shows fewer than 30,000 firms with 1-19 employees, if receipts per firm cannot support a $300-$800 purchase, if median time is under 2 hours per client-month, or if fewer than 5 of 40 firms pre-pay.
+- bet_26a8b598b750: Strongest failure: 2014 deep-network capability is lab-grade; field-photo crop diagnosis needs a large labelled dataset of disease images that a small team will not have in months, so first-week value is unlikely. Advisers already do eye scouting, call university extension, or send samples to a lab, all free or cheap substitutes. The Monsanto-Climate deal shows big buyers pay for data platforms, not for a second opinion on individual photos, so it is a weak comparable. Wrong diagnoses carry liability (crop loss), pushing toward insurance. Seasonality means the test window may not match growing season. Hindsight risk: this is a later-era application (PlantVillage-style) read back into 2014. Single-source evidence. Kill if: Kill if field-photo top-1 accuracy is below 80% on 500 labelled images, if fewer than 5 of 30 advisers pay for a second opinion, if no willingness to pay above $20 per diagnosis, or if no labelled dataset of 5,000 images can be sourced within 8 weeks.
+
+## Predictions
+- Fewer than 4 of 60 contacted health-app startups pay for the one-week check, so the bet is dropped (by 2014-09-30): 0.55
+- At least one buyer orders a paid re-check within 90 days of the first report (by 2014-09-30): 0.35
+- At least one major cloud host publishes its own HIPAA compliance guidance or agreement for customers (by 2014-12-31): 0.6
+
+## Claims (checked by code)
+- proven: score {"bet": "bet_7dd82bb4300a", "value": 47.2} (bet_7dd82bb4300a scores 47.2, computed by code)

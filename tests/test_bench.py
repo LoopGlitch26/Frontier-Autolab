@@ -3,6 +3,7 @@ months, and a report that reads like theirs."""
 import json
 import pathlib
 import tempfile
+import time
 import unittest
 
 from autolab import bench
@@ -72,20 +73,24 @@ class BenchTests(unittest.TestCase):
         self.assertEqual(len(calls), 2)  # research, then the simulation
         self.assertLessEqual(calls[1]["n"] * bench.SIM_CALL_PRICE * 1.2, bench.SIM_RESERVE)
 
-    def limited(self, at, limit_wait=bench.LIMIT_WAIT):
-        """A dry bench of two sectors whose model hits the plan's usage limit once, at call `at`. -> the results, the
-        long pauses the bench took, and the database."""
+    def limited(self, at, limit_wait=bench.LIMIT_WAIT, resets_in=None, out=None):
+        """A dry bench of two sectors whose model hits the plan's usage limit once, at call `at`; the limit's message
+        names a reset `resets_in` seconds away, or none. -> the results, the long pauses the bench took, and the
+        database."""
         from unittest import mock
         from autolab.db import DB
         from autolab.providers import UsageLimit
         from tests.test_long_runs import LIMIT, paid_mock
-        tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(tmp.cleanup)
-        out, calls, slept = pathlib.Path(tmp.name) / "bench", [], []
+        if out is None:
+            tmp = tempfile.TemporaryDirectory()
+            self.addCleanup(tmp.cleanup)
+            out = pathlib.Path(tmp.name) / "bench"
+        calls, slept = [], []
         real = bench.time.sleep
+        resets = (lambda text, now=None: None) if resets_in is None else (lambda text, now=None: time.time() + resets_in)
         with mock.patch.object(bench.time, "sleep", lambda s: slept.append(s) if s >= 60 else real(s)), \
                 mock.patch.object(bench, "LIMIT_WAIT", limit_wait), \
-                mock.patch("autolab.providers.resets_at", lambda text, now=None: None):
+                mock.patch("autolab.providers.resets_at", resets):
             results = bench.run(["dry"], out, out / "data", sectors=["software", "goods"], seconds=300, providers={
                 "mock": lambda m: paid_mock(calls, at, cost=0.0, fail=lambda: UsageLimit(LIMIT))()})
         return results, slept, DB(str(out / "data" / "autolab.db"))
@@ -114,6 +119,56 @@ class BenchTests(unittest.TestCase):
             results, slept, db = self.limited(at=40)
         self.assertTrue(results["complete"])
         self.assertEqual([r["status"] for r in results["labs"]], ["review", "review"])
+
+    def test_a_reset_named_hours_away_is_tried_again_within_the_poll(self):
+        """12-09: a limit's message named a reset four hours away; the plan answered again within minutes."""
+        results, slept, db = self.limited(at=40, resets_in=4 * 3600)
+        self.assertEqual(slept, [bench.LIMIT_POLL])
+        self.assertTrue(results["complete"])
+
+    def test_a_long_limit_spends_one_early_try_and_keeps_the_lab_s_next_try(self):
+        """Review of #7: retrying every LIMIT_POLL used up the engine's LIMIT_TRIES during a long limit, and the lab
+        then said it waits for the person and dropped its own continue at the named reset."""
+        from unittest import mock
+        from autolab.db import DB
+        from autolab.engine import LIMIT_TRIES
+        from autolab.providers import UsageLimit
+        from tests.test_long_runs import LIMIT, paid_mock
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        out, calls, slept = pathlib.Path(tmp.name) / "bench", [], []
+        inner = paid_mock(calls, None, cost=0.0)()
+        answer = inner.complete
+
+        def limited_from_40(system, prompt, budget, context=None):  # the limit stays on from call 40
+            if len(calls) >= 39:
+                calls.append("limited")
+                raise UsageLimit(LIMIT)
+            return answer(system, prompt, budget, context)
+        inner.complete = limited_from_40
+        real = bench.time.sleep
+        with mock.patch.object(bench.time, "sleep", lambda s: slept.append(s) if s >= 60 else real(s)), \
+                mock.patch.object(bench, "LIMIT_WAIT", 4 * 3600), \
+                mock.patch("autolab.providers.resets_at", lambda text, now=None: time.time() + 3 * 3600):
+            results = bench.run(["dry"], out, out / "data", sectors=["software"], seconds=300,
+                                providers={"mock": lambda m: inner})
+        self.assertEqual(slept[0], bench.LIMIT_POLL)  # one early try
+        self.assertGreater(slept[1], bench.LIMIT_POLL)  # then the named reset
+        lab = DB(str(out / "data" / "autolab.db")).one("SELECT resume FROM labs")
+        self.assertLessEqual(lab["resume"].get("limit_tries") or 0, LIMIT_TRIES)
+        self.assertIsNotNone(lab["resume"]["ended"].get("next_try"))  # it still continues itself at the reset
+        self.assertTrue(results["complete"] or results["paused"])
+
+    def test_a_rerun_continues_a_paused_lab_at_once(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        out = pathlib.Path(tmp.name) / "bench"
+        first, _, _ = self.limited(at=40, limit_wait=60, out=out)  # stopped, paused at the limit
+        self.assertFalse(first["complete"])
+        again, slept, db = self.limited(at=10 ** 6, out=out)  # the same command later: the limit is over
+        self.assertEqual(slept, [])  # no wait for a reset the old message named
+        self.assertTrue(again["complete"])
+        self.assertEqual(db.one("SELECT COUNT(*) AS n FROM labs")["n"], 2)
 
     def test_a_limit_that_outlasts_the_wait_stops_the_bench_and_says_so(self):
         results, slept, db = self.limited(at=40, limit_wait=60)

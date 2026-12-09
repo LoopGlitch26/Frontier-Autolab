@@ -178,8 +178,11 @@ PATH_RE = re.compile(r"^[A-Za-z0-9_][A-Za-z0-9_.-]*(/[A-Za-z0-9_][A-Za-z0-9_.-]*
 BUILD_BUDGET = 5.0  # the most one engineering session may spend; the lab's own cap still applies
 SKIP_DIRS = {".git", "node_modules", "__pycache__", ".venv", "venv", "data", ".autolab"}  # not shown as the product's files
 FINAL = {"completed", "failed", "cancelled"}
-NUM = re.compile(r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(%|percent|thousand|million|billion|[kmb]\b)?", re.I)
-SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "billion": 1e9, "b": 1e9}
+# "mn" and "bn" too: a source's "3.8mn podcasts" read as 3.8 and a report's correctly cited "3.8M" was flagged (12-09);
+# lower case only, so "3 MN clinics" or "55401 MN" (Minnesota) stay plain numbers
+SCALE_WORD = r"(%|percent|thousand|million|billion|(?:(?-i:mn|bn)|[kmb])\b)?"
+NUM = re.compile(r"(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*" + SCALE_WORD, re.I)
+SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6, "mn": 1e6, "billion": 1e9, "b": 1e9, "bn": 1e9}
 BUCKET = {"needs_input": "needs_input", "failed": "failed", "review": "review", "running": "running",
           "stopping": "running", "stopped": "done"}
 
@@ -260,7 +263,7 @@ def stray_numbers(text, cited):
     return stray
 
 
-TERM = r"\$?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(%|percent|thousand|million|billion|[kmb]\b)?"
+TERM = r"\$?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*" + SCALE_WORD
 CALC = re.compile(TERM + r"\s*([×x*÷/+−-])\s*" + TERM + r"\s*(=|≈|~)\s*(?:about\s*|roughly\s*)?" + TERM, re.I)
 PCT_OF = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|percent)\s+of\s+" + TERM + r"\s*(=|≈|~|is|equals)\s*(?:about\s*|roughly\s*)?" + TERM, re.I)
 OPS = {"×": lambda a, b: a * b, "x": lambda a, b: a * b, "*": lambda a, b: a * b, "÷": lambda a, b: a / b,
@@ -475,7 +478,9 @@ def fmt(score):
 def decision_md(cycle, d, critique):
     lines = [f"# Board decision, {cycle['label']}", "", f"**{d.get('company')}**: {d.get('thesis')}", "",
              f"- Wedge: {d.get('wedge')}", f"- First customer: {d.get('first_customer')}", f"- Layer: {d.get('layer')}",
-             f"- Plan: {d.get('plan')}", "", "## Kill criteria"]
+             f"- Plan: {d.get('plan')}", "", "## Kills (what the company stops)"]
+    lines += [f"- {k}" for k in d.get("kills") or []] + ["", "## Keeps (what carries forward)"]
+    lines += [f"- {k}" for k in d.get("keeps") or []] + ["", "## Kill criteria"]
     lines += [f"- {k}" for k in d.get("kill_criteria") or []] + ["", "## Dissent"]
     lines += [f"- {x.get('who')}: {x.get('why')}" for x in d.get("dissent") or [] if isinstance(x, dict)]
     lines += ["", "## Red Team"] + [f"- {a.get('task_id')}: {a.get('risk')} Kill if: {a.get('kill_criteria')}"
@@ -601,7 +606,9 @@ class Engine:
 
     # ---------- public API ----------
     def create_lab(self, goal, world="founder", model="dry", target="mvp", independence="ask_first",
-                   spend_cap=5.0, cycles=2, key=None, compute="local"):
+                   spend_cap=5.0, cycles=2, key=None, compute="local", briefings=None):
+        """`briefings`: a history lab's world briefing for each era, written before it starts, so an experiment can give
+        every system it compares the same world; None has The Record write each one."""
         if not (goal or "").strip():
             raise ValueError("a goal is required")
         compute = check_compute(compute or "local")
@@ -616,6 +623,9 @@ class Engine:
         if independence not in ("ask_first", "independent"):
             raise ValueError("independence must be ask_first or independent")
         plan = org.cycles_for(world, max(1, min(int(cycles), 9 if world == "history" else 5)))
+        if briefings is not None and (world != "history" or len(briefings) != len(plan)
+                                      or not all(isinstance(b, str) and b.strip() for b in briefings)):
+            raise ValueError(f"briefings are for a history lab: one non-empty text for each of its {len(plan)} eras")
         roles = [r for r in org.load_roles(self.data) if r["enabled"]]
         for r in roles:
             if model != "dry" and r["model"] not in ("lab", "dry"):
@@ -628,9 +638,9 @@ class Engine:
             self.db.insert("labs", id=lab_id, goal=goal.strip(), world=world, status="running", provider=provider,
                            model=model, target=target, independence=independence, spend_cap=float(spend_cap), compute=compute,
                            cycles_total=len(plan), title=goal.strip()[:80], playbook=self._founder_lessons())
-            for c in plan:
+            for i, c in enumerate(plan):
                 self.db.insert("cycles", id=new_id("cyc"), lab_id=lab_id, k=c["k"], label=c["label"], mode=c["mode"],
-                               status="planned")
+                               status="planned", fixed_briefing=briefings[i].strip() if briefings else None)
             for r in roles:
                 self.db.insert("agents", id=new_id("agt"), lab_id=lab_id, role=r["role"], name=r["title"],
                                title=r["title"], department=r["department"], job=r["job"], state="initializing",
@@ -2381,7 +2391,8 @@ class Engine:
 
     def _run_cycle(self, lab_id, cyc):
         lab = self._lab(lab_id)
-        cycle = {**org.cycles_for(lab["world"], lab["cycles_total"])[cyc["k"] - 1], "id": cyc["id"]}
+        cycle = {**org.cycles_for(lab["world"], lab["cycles_total"])[cyc["k"] - 1], "id": cyc["id"],
+                 "fixed_briefing": cyc.get("fixed_briefing")}
         k = cycle["k"]
         self._set_lab(lab_id, cycle=k)
         if cyc["briefing"]:  # written before a restart
@@ -2452,8 +2463,11 @@ class Engine:
                             self._log(lab_id, record["id"], "error", cycle["k"], title="Fetch failed", text=f"{hit['url']}: {e}")
                             continue
                         break
-        out = self._call(lab_id, "record", "briefing", org.briefing_prompt(lab, cycle, sources),
-                         {"label": cycle["label"], "sources": sources})
+        if cycle.get("fixed_briefing"):  # given when the lab was created: The Record doesn't choose this era's facts
+            out = {"briefing": cycle["fixed_briefing"]}
+        else:
+            out = self._call(lab_id, "record", "briefing", org.briefing_prompt(lab, cycle, sources),
+                             {"label": cycle["label"], "sources": sources})
         text = str(out.get("briefing") or "")
         kept, dropped = 0, []
         for q in dicts(out.get("quotes")):
@@ -2464,7 +2478,8 @@ class Engine:
                 dropped.append(str(e))
         self._log(lab_id, record["id"], "output", cycle["k"], title="World briefing", text=text,
                   file=f"research/briefing-cycle-{cycle['k']}.md",
-                  data={"quotes_verified": kept, "quotes_rejected": len(dropped), "sources": [s["id"] for s in sources]})
+                  data={"quotes_verified": kept, "quotes_rejected": len(dropped), "sources": [s["id"] for s in sources],
+                        "fixed": bool(cycle.get("fixed_briefing"))})
         self.db.update("cycles", cycle["id"], briefing=text)
         self._write(lab_id, f"research/briefing-cycle-{cycle['k']}.md", f"# World briefing, {cycle['label']}\n\n{text}\n")
         if lab["world"] == "history" or lab["provider"] == "mock":

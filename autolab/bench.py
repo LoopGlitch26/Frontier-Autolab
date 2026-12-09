@@ -35,8 +35,10 @@ DONE = {"review", "failed", "stopped"}
 SIM_CALL_PRICE = 0.033
 SIM_RESERVE = 2.5
 # A plan's usage limit pauses a lab where it is (12-06: the session limit hit at the second lab and the next eight
-# "failed" at $0 in seconds). The bench waits for the reset the message names, or looks again every LIMIT_POLL
-# seconds, then continues the same lab, for at most LIMIT_WAIT seconds in all before it stops and says so.
+# "failed" at $0 in seconds). The bench tries once after at most LIMIT_POLL seconds, since a stated reset can be late
+# (12-09: three labs slept toward a 5:50pm reset while the plan answered at 1:55pm), then waits for the reset the
+# message names (or LIMIT_POLL when it names none), so a long limit spends one early try, not the engine's LIMIT_TRIES;
+# it continues the same lab, for at most LIMIT_WAIT seconds in all before it stops and says so.
 LIMIT_POLL = 30 * 60
 LIMIT_WAIT = 8 * 3600
 
@@ -69,15 +71,28 @@ def wait(engine, lab_id, approve, seconds):
     raise TimeoutError(f"{lab_id} did not finish in {seconds} s")
 
 
+def continue_if_paused(engine, lab_id):
+    """A lab found paused at a usage limit when a run starts is tried again at once: the limit it hit may be over,
+    and a reset time named in an old message is no reason to wait."""
+    ended = (engine._lab(lab_id).get("resume") or {}).get("ended")
+    if engine._lab(lab_id)["status"] == "stopped" and isinstance(ended, dict) and ended.get("limit"):
+        try:
+            engine.continue_stage(lab_id)
+        except ValueError:  # the engine's own watch continued it first
+            pass
+
+
 def through_limits(engine, lab_id, approve, seconds, waited):
     """After a stage ends: while it ended paused at a plan's usage limit, waits for the reset and continues it, so
     what it paid for comes back free. -> the seconds waited so far, or None when the wait would pass LIMIT_WAIT."""
+    early = True  # one try before a stated reset, in case it is late
     while True:
         ended = (engine._lab(lab_id).get("resume") or {}).get("ended")
         limit = ended.get("limit") if isinstance(ended, dict) else None
         if not limit:
             return waited
         pause = max(60.0, ended["resets"] + 120 - time.time()) if ended.get("resets") else LIMIT_POLL
+        pause, early = (min(LIMIT_POLL, pause) if early else pause), False
         if waited + pause > LIMIT_WAIT:
             return None
         print(f"{lab_id}: paused at the plan's usage limit ({limit}); continuing in {pause / 60:.0f} min", flush=True)
@@ -117,6 +132,7 @@ def run(models, out, data, sectors=tuple(SECTORS), cap=5.0, approve=False, secon
             lab_id = engine.create_lab(goal(sector), world="founder", model=model, target="mvp",
                                        independence="independent", spend_cap=max(1.0, cap - SIM_RESERVE), cycles=1,
                                        key=f"bench-{model}-{sector}")
+            continue_if_paused(engine, lab_id)
             wait(engine, lab_id, approve or dry, seconds)
             waited = through_limits(engine, lab_id, approve or dry, seconds, waited)
             if waited is None:

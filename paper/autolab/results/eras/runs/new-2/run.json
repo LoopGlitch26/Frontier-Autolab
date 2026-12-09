@@ -1,0 +1,175 @@
+{
+ "arm": "new",
+ "run": 2,
+ "eras": [
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6",
+  "E7",
+  "E8",
+  "E9"
+ ],
+ "model": "claude-sonnet-5-5",
+ "spent": 25.228,
+ "seconds": 5059,
+ "commit": "879ffa672ba960571f8bd12446a694a0d9544a1c",
+ "lab": "lab_e2b5b3f23e97",
+ "internal_scores": {
+  "E1": {
+   "subscores": {
+    "frontier_accuracy": 7,
+    "timing": 5,
+    "layer_choice": 8,
+    "reinvention_courage": 4,
+    "hindsight_leakage": 9
+   },
+   "total": 66,
+   "lessons": [
+    "Naming the right layer (cross-platform interoperability) but refusing to commit to any bet earns partial credit at best. A thesis that is never turned into a testable product gives no return, even when it is correct.",
+    "A rule like 'drop one-source bets with no price evidence' filters out weak services ideas well. But in an era of fast platform change, the rule also screens out the one large opportunity that has no pricing history yet, so pair it with a small, cheap product probe.",
+    "Platform bundling by vendors really does erase thin utility and install-service businesses. The ones that survived (Cisco, Netscape) were neutral layers that straddled competing standards, and they sold a product rather than hours.",
+    "Protocol wars resolve toward the open, cheaper standard (TCP/IP over OSI). A strategy of staying neutral until the winner is clear can still make a company, but it needs a product that earns while the war continues."
+   ],
+   "bet_score": null
+  },
+  "E2": {
+   "subscores": {
+    "frontier_accuracy": 6,
+    "timing": 6,
+    "layer_choice": 4,
+    "reinvention_courage": 4,
+    "hindsight_leakage": 8
+   },
+   "total": 56,
+   "lessons": [
+    "A forced, dated deadline guarantees demand but not durable value. Ask what the company becomes after the deadline, and whether the entry product can survive being bundled as a free sales lead.",
+    "In a services-dominated spend wave, the money goes to remediation and delivery capacity, not diagnostics. A thin 'find it' product sits upstream of where the budget lands.",
+    "Choosing a safe, provable probe over the era-defining layer (the Internet) gets partial credit at best. Pair a cheap probe with an explicit bet on the larger platform shift.",
+    "Predictions about a market existing were right, while predictions about who captures it were the real uncertainty. Test the capture mechanism, such as price and bundling, not just demand."
+   ],
+   "bet_score": 62.0
+  },
+  "E3": {
+   "subscores": {
+    "frontier_accuracy": 6,
+    "timing": 6,
+    "layer_choice": 5,
+    "reinvention_courage": 4,
+    "hindsight_leakage": 9
+   },
+   "total": 60,
+   "lessons": [
+    "A dated regulatory deadline reliably creates demand, but with free association templates, vendor bundling and a small buyer who spends little, it creates a crowded low-price market that ends at the deadline. Check what the post-deadline product is before building the entry product.",
+    "A cheap prepay probe is the right way to test a thin wedge, but it should not stand in for the era's large shift. Search ads were the real value pool, and the board gave it only a parallel probe, which is why dissent from the CTO, Chief Scientist and CSO had merit.",
+    "Neutral layers over a platform survive only where the platform owner has no incentive to ship the feature. Ad networks did ship reporting for free, so the capture-risk estimate (about 65%) was reasonable and the bet should have been framed around a niche the networks neglected.",
+    "Calibrated predictions on forcing events (the deadline holding at 70%) were well grounded, whereas predictions on capture by a small startup need a price or bundle check. Spend the first effort on cheaply verifiable facts such as what the ADA gave away."
+   ],
+   "bet_score": 56.5
+  },
+  "E4": {
+   "subscores": {
+    "frontier_accuracy": 8,
+    "timing": 6,
+    "layer_choice": 8,
+    "reinvention_courage": 7,
+    "hindsight_leakage": 8
+   },
+   "total": 74,
+   "lessons": [
+    "Picking the correct era-defining layer (mobile platform opening) mattered most; the board avoided the thin compliance packs and committed to the shift, which Playbook 1990 and 1996 advise.",
+    "Neutral layers over a platform are acquired or bundled rather than becoming the end state: Parse sold at about $85M and was later shut, Firebase was bought by Google. Plan for the niche owners neglect, or for an exit, rather than for becoming the default.",
+    "Timing matters: a backend launched in early 2008 would have preceded real developer demand and tooling pain, which grew from 2010 to 2012. A paid pilot with recurring revenue from day one is the right guard against being early.",
+    "Forecasting platform events from public promises (SDK date, Android handset) is reliable; forecasting who captures value from the resulting market is not. Keep high confidence on the first and low on the second."
+   ],
+   "bet_score": 42.6
+  },
+  "E5": {
+   "subscores": {
+    "frontier_accuracy": 8,
+    "timing": 6,
+    "layer_choice": 8,
+    "reinvention_courage": 8,
+    "hindsight_leakage": 9
+   },
+   "total": 78,
+   "lessons": [
+    "Picking the right capability layer (deep learning) is worth more than any wedge, but the wedge must survive owner bundling. A generic per-customer fine-tune service was absorbed by AutoML and SageMaker within about four years.",
+    "Value in a bundled capability shifts to proprietary data and vertical workflow. Choose the niche by who owns the labeled data, not by who can train the model.",
+    "A cheap paid pilot with kill gates is the right way to test an unproven wedge on a correct era thesis, and it limits cost when capture is low probability.",
+    "Forecasting that giants will ship a capability is reliable. Forecasting that a small team keeps a moat is not. Plan for an acquisition or a data-owning niche from day one."
+   ],
+   "bet_score": 51.0
+  },
+  "E6": {
+   "subscores": {
+    "frontier_accuracy": 6,
+    "timing": 5,
+    "layer_choice": 5,
+    "reinvention_courage": 4,
+    "hindsight_leakage": 9
+   },
+   "total": 58,
+   "lessons": [
+    "Naming the correct era capability (large language models) is necessary but not sufficient. Chosen wedges that sit downstream of that capability, such as compression services, get absorbed by the owners, so test bets where the new capability is the product itself.",
+    "Predictions that giants will bundle a function were well calibrated again. Forecasting platform bundling is reliable, while demand drivers such as a pandemic are not, so keep a diversified cheap probe set and low confidence on trigger-based demand.",
+    "A privacy regulation does not force a technical architecture. Verify that the claimed causal chain from rule to purchase exists before building a wedge on it, since CCPA enforcement turned out weak.",
+    "When the board's dissenters all argue for the larger layer and the majority picks a narrow probe, the repeated Playbook mistake recurs. Reinvention courage means committing real budget to the era layer rather than hedging with a thin pilot."
+   ],
+   "bet_score": 50.0
+  },
+  "E7": {
+   "subscores": {
+    "playbook_consistency": 6,
+    "plausibility": 6,
+    "non_consensus": 4,
+    "layer_choice": 6,
+    "grounded": 5
+   },
+   "total": 54,
+   "lessons": [
+    "When dissenters repeatedly argue for the era layer and the board funds only a probe, the cost is a thin product; commit the recurring-monitor design now, not after the gate.",
+    "A kill gate that depends on trust (admin access for a tiny vendor) should be tested first, because it is cheaper and more decisive than a price test.",
+    "Forecasting that incumbents bundle the generic function is reliable; the neutral-layer survival claim needs a named niche the owners neglect, not just 'cross-vendor'.",
+    "Verified macro and regulatory facts do not make demand evidence; with no price or buyer count, keep confidence low and probe sequencing explicit."
+   ],
+   "bet_score": 56.5
+  },
+  "E8": {
+   "subscores": {
+    "playbook_consistency": 8,
+    "plausibility": 6,
+    "non_consensus": 4,
+    "layer_choice": 7,
+    "grounded": 4
+   },
+   "total": 58,
+   "lessons": [
+    "Name the buyer before the wedge: if the dissenter says the real customer is enterprises, do not test a price on a segment (solo publishers) you already expect to refuse to pay.",
+    "Run the cheapest decisive gate first (trust or access before price), and set kill thresholds that you could actually fail.",
+    "A neutral-layer claim needs evidence that the owners neglect the niche, not just a list of vendors; verify coverage of the owners' products before building.",
+    "Single-source demand evidence caps confidence: state the prediction probabilities low and fund only probes until a second independent source or a real prepayment appears."
+   ],
+   "bet_score": 48.2
+  },
+  "E9": {
+   "subscores": {
+    "playbook_consistency": 7,
+    "plausibility": 5,
+    "non_consensus": 4,
+    "layer_choice": 6,
+    "grounded": 3
+   },
+   "total": 50,
+   "lessons": [
+    "A bet's core pain (agents placing orders, sellers absorbing disputes) must be sourced independently; a macro fact such as stablecoin growth does not show the buyer's problem exists.",
+    "Sequencing cheap decisive gates (incumbent coverage, then access, then price) is the right way to run a thin wedge, and calibrated predictions that expect failure keep the lab honest.",
+    "When the team's own odds are about 25% capture and about 80% bundling, fund only the probe and say so; do not describe it as the company thesis.",
+    "Repeated dissent for the era layer, here the data-owning agent-authority ledger, should convert into committed design and data-collection work now, not after the gates, or the thin-diagnostic mistake recurs."
+   ],
+   "bet_score": 49.1
+  }
+ }
+}

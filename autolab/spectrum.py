@@ -119,6 +119,7 @@ def run(models, out, data, fields=tuple(FIELDS), cap=4.0, approve=False, seconds
                                            target="research" if kind == "idea" else "question",
                                            independence="independent", spend_cap=cap if kind == "idea" else 1.0,
                                            cycles=1, key=f"spectrum-{model}-{field}-{kind}")
+                bench.continue_if_paused(engine, lab_id)
                 bench.wait(engine, lab_id, True, seconds)
                 waited = bench.through_limits(engine, lab_id, True, seconds, waited)
                 if waited is None:

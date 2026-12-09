@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import prompts
 from .eras import ERAS, BY_KEY, next_era
-from .llm import AnthropicClient, MockClient, extract
+from .llm import AnthropicClient, ClaudeCodeClient, MockClient, extract
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ABLATIONS = ("none", "no_playbook", "no_redteam", "single_prompt")
@@ -63,7 +63,7 @@ class Run:
     def _call(self, label, model, prompt, web=False):
         out = self.c.complete(model, prompt, web_search=web)
         with open(self.dir / "logs" / f"{label}.json", "w") as f:
-            json.dump({"label": label, "model": model, "web_search": web,
+            json.dump({"label": label, "model": model, "web_search": web, "cost": getattr(self.c, "last_cost", None),
                        "prompt": prompt, "response": out}, f, indent=1)
         return out
 
@@ -141,8 +141,9 @@ class Run:
             lessons = extract("lessons", j_out)
             if lessons:
                 self.playbook += f"\n## [{k}]\n{lessons}\n"
-        if nxt:
-            self._save(f"eras/{nxt.key}/world_briefing.md", extract("next_briefing", j_out))
+        if nxt:  # with fixed briefings the judge's is kept for the record, unused
+            name = "judge_briefing.md" if self.a.briefings else "world_briefing.md"
+            self._save(f"eras/{nxt.key}/{name}", extract("next_briefing", j_out))
         self._persist_state()
         print(f"  judge done: {scores.get('total', '?')}/100")
 
@@ -162,6 +163,13 @@ class Run:
 
     def go(self):
         (self.dir / "config.json").write_text(json.dumps(vars(self.a), indent=1))
+        if self.a.briefings:  # the same world for every system an experiment compares, written before the run
+            for e in ERAS:
+                given = pathlib.Path(self.a.briefings) / f"{e.key}.md"
+                if e.key in self.a.eras and not given.is_file():
+                    raise SystemExit(f"no briefing for {e.key} in {self.a.briefings}")
+                if given.is_file():
+                    self._save(f"eras/{e.key}/world_briefing.md", given.read_text())
         self.founding_briefing()
         for e in ERAS:
             if e.key in self.a.eras:
@@ -181,9 +189,14 @@ def main():
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--seed", type=int, default=0, help="mock seed; real runs vary via temperature")
     ap.add_argument("--dry-run", action="store_true", help="offline mock model, no API calls")
+    ap.add_argument("--client", choices=("anthropic", "claude-code"), default="anthropic",
+                    help="claude-code: through Claude Code on your plan, no API key (its default temperature)")
+    ap.add_argument("--briefings", help="a folder of E1.md..E9.md world briefings written before the run, used in "
+                                        "place of the judge's")
     a = ap.parse_args()
     a.eras = [x.strip() for x in a.eras.split(",")]
-    client = MockClient(a.seed) if a.dry_run else AnthropicClient(temperature=a.temperature)
+    client = (MockClient(a.seed) if a.dry_run else ClaudeCodeClient() if a.client == "claude-code"
+              else AnthropicClient(temperature=a.temperature))
     Run(a, client).go()
 
 

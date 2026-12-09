@@ -1,0 +1,840 @@
+{
+ "models": [
+  "claude-code:claude-sonnet-5-5"
+ ],
+ "fields": [
+  "health",
+  "finance",
+  "energy",
+  "education",
+  "legal",
+  "hardware",
+  "food",
+  "logistics",
+  "media",
+  "software",
+  "science",
+  "public"
+ ],
+ "dry": false,
+ "labs": [
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "health",
+   "kind": "idea",
+   "lab": "lab_aa828edbbf38",
+   "status": "review",
+   "spent": 3.5882,
+   "promises": {
+    "record": [
+     true,
+     "record: 144 entries, each as it was written (head 61f8f0fbbbbe); files: 12 the lab wrote, checked against the record; tracekit: proof/research-66117732948b.tkb (research, 674 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "43 of 43 hold"
+    ],
+    "report": [
+     true,
+     "9 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.59 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "health",
+   "kind": "question",
+   "lab": "lab_a255eea54e2f",
+   "status": "review",
+   "spent": 0.0676,
+   "promises": {
+    "record": [
+     true,
+     "record: 9 entries, each as it was written (head b521181ef270); files: 2 the lab wrote, checked against the record; tracekit: proof/research-128f82323fc5.tkb (research, 29 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "562.0 read from clm_71a24d0a9d65 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.07 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "finance",
+   "kind": "idea",
+   "lab": "lab_a0024ce18181",
+   "status": "review",
+   "spent": 3.3135,
+   "promises": {
+    "record": [
+     true,
+     "record: 131 entries, each as it was written (head 93f75f16bac1); files: 11 the lab wrote, checked against the record; tracekit: proof/research-9395caf72c64.tkb (research, 566 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "41 of 41 hold"
+    ],
+    "report": [
+     true,
+     "8 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.31 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "finance",
+   "kind": "question",
+   "lab": "lab_49c0100d5478",
+   "status": "review",
+   "spent": 0.0257,
+   "promises": {
+    "record": [
+     true,
+     "record: 6 entries, each as it was written (head 83734ff2c392); files: 2 the lab wrote, checked against the record; tracekit: proof/research-5eee6d869dba.tkb (research, 21 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "7.09927893176518 read from clm_3ab6ed0b5a37 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.03 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "energy",
+   "kind": "idea",
+   "lab": "lab_f1c547465e3d",
+   "status": "review",
+   "spent": 3.6883,
+   "promises": {
+    "record": [
+     true,
+     "record: 141 entries, each as it was written (head b25bc5655a7f); files: 11 the lab wrote, checked against the record; tracekit: proof/research-74c57ef00c7b.tkb (research, 613 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "36 of 36 hold"
+    ],
+    "report": [
+     true,
+     "6 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.69 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "energy",
+   "kind": "question",
+   "lab": "lab_02d274693b24",
+   "status": "review",
+   "spent": 0.3302,
+   "promises": {
+    "record": [
+     true,
+     "record: 18 entries, each as it was written (head 6f8cc7bc071d); files: 2 the lab wrote, checked against the record; tracekit: proof/research-8a54c6454b3d.tkb (research, 76 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "0 of 0 hold"
+    ],
+    "answer": [
+     true,
+     "no number: I could not retrieve Our World in Data's 2023 figure for Germany's renewable share of electricity. The OWID pages I fetched are interactive charts with no 2023 value in their text. My attempts to download the OWID CSV (share-electricity-renewables.csv) through query_data and compute were blocked by the Tracekit safety layer. The only related figure I found is Ember's 59% clean-power share for 2025. That is the wrong year, and it is Ember's number rather than OWID's, so I did not use it as the answer. I cited no claim for 2023."
+    ],
+    "spend": [
+     true,
+     "$0.33 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "education",
+   "kind": "idea",
+   "lab": "lab_d8a652cec8cf",
+   "status": "review",
+   "spent": 3.3891,
+   "promises": {
+    "record": [
+     true,
+     "record: 123 entries, each as it was written (head d17f9ac727fb); files: 11 the lab wrote, checked against the record; tracekit: proof/research-059dab392484.tkb (research, 540 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "31 of 31 hold"
+    ],
+    "report": [
+     true,
+     "9 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.39 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "education",
+   "kind": "question",
+   "lab": "lab_71d16d8f35f5",
+   "status": "review",
+   "spent": 0.2686,
+   "promises": {
+    "record": [
+     true,
+     "record: 17 entries, each as it was written (head 38e33058524c); files: 2 the lab wrote, checked against the record; tracekit: proof/research-d940110325f0.tkb (research, 76 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "no number: The BLS OEWS May 2024 employment figure for 25-2031 (Secondary School Teachers, Except Special and Career/Technical Education) could not be retrieved. All bls.gov pages returned HTTP 403, and the BLS public API has no data for the OEWS series (it returned 'No Data Available' for 2023 and 2024). I have no cited claim holding the number, and I will not give one from memory."
+    ],
+    "spend": [
+     true,
+     "$0.27 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "legal",
+   "kind": "idea",
+   "lab": "lab_2386ef54e449",
+   "status": "review",
+   "spent": 2.9959,
+   "promises": {
+    "record": [
+     true,
+     "record: 121 entries, each as it was written (head ce34ec24ea2e); files: 10 the lab wrote, checked against the record; tracekit: proof/research-1fc31648418c.tkb (research, 532 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "33 of 33 hold"
+    ],
+    "report": [
+     true,
+     "5 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "legal",
+   "kind": "question",
+   "lab": "lab_9c05cf0466de",
+   "status": "review",
+   "spent": 0.1274,
+   "promises": {
+    "record": [
+     true,
+     "record: 9 entries, each as it was written (head 6e0845aba3ec); files: 2 the lab wrote, checked against the record; tracekit: proof/research-74a91ee0956d.tkb (research, 37 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "18.0 read from clm_1943544e3df3 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.13 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "hardware",
+   "kind": "idea",
+   "lab": "lab_ca601c7bcba6",
+   "status": "review",
+   "spent": 3.3122,
+   "promises": {
+    "record": [
+     true,
+     "record: 131 entries, each as it was written (head 4c15162a8337); files: 12 the lab wrote, checked against the record; tracekit: proof/research-1c5d72ffee93.tkb (research, 606 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "55 of 55 hold"
+    ],
+    "report": [
+     true,
+     "8 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.31 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "hardware",
+   "kind": "question",
+   "lab": "lab_a0388ea6e13a",
+   "status": "review",
+   "spent": 0.0814,
+   "promises": {
+    "record": [
+     true,
+     "record: 8 entries, each as it was written (head 74fbf4f7fbd8); files: 2 the lab wrote, checked against the record; tracekit: proof/research-cd7df9e3e419.tkb (research, 42 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "no number: Stopped after 3 turns in a row in which no tool call worked"
+    ],
+    "spend": [
+     true,
+     "$0.08 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "food",
+   "kind": "idea",
+   "lab": "lab_be358d79da93",
+   "status": "review",
+   "spent": 2.6303,
+   "promises": {
+    "record": [
+     true,
+     "record: 105 entries, each as it was written (head 769baa03ea85); files: 10 the lab wrote, checked against the record; tracekit: proof/research-b993901d99c3.tkb (research, 478 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "32 of 32 hold"
+    ],
+    "report": [
+     true,
+     "9 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$2.63 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "food",
+   "kind": "question",
+   "lab": "lab_1ca15677afd5",
+   "status": "review",
+   "spent": 0.0267,
+   "promises": {
+    "record": [
+     true,
+     "record: 6 entries, each as it was written (head a75edf3d57bb); files: 2 the lab wrote, checked against the record; tracekit: proof/research-e7c5921dfb44.tkb (research, 21 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "3564.0 read from clm_03a4eb87efa0 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.03 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "logistics",
+   "kind": "idea",
+   "lab": "lab_d59d5ffa5333",
+   "status": "review",
+   "spent": 3.0894,
+   "promises": {
+    "record": [
+     true,
+     "record: 125 entries, each as it was written (head 12e4155795ed); files: 10 the lab wrote, checked against the record; tracekit: proof/research-eecbe55fc703.tkb (research, 364 signed records, verified); tracekit: proof/research-ac3ba7ce618c.tkb (research, 277 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "48 of 48 hold"
+    ],
+    "report": [
+     true,
+     "7 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.09 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "2 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "logistics",
+   "kind": "question",
+   "lab": "lab_336702ae6043",
+   "status": "review",
+   "spent": 0.1934,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 3225909dc118); files: 2 the lab wrote, checked against the record; tracekit: proof/research-a130eb810340.tkb (research, 40 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "5 of 5 hold"
+    ],
+    "answer": [
+     true,
+     "23.0 read from clm_69581a95a3f7 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.19 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "media",
+   "kind": "idea",
+   "lab": "lab_22abcf560463",
+   "status": "review",
+   "spent": 3.2549,
+   "promises": {
+    "record": [
+     true,
+     "record: 140 entries, each as it was written (head 7342bc00c68e); files: 12 the lab wrote, checked against the record; tracekit: proof/research-cc026627f9e1.tkb (research, 638 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "45 of 45 hold"
+    ],
+    "report": [
+     false,
+     "5 cited sentences; states 3.8M, which its cited claims do not hold: \"- Supply is large: 496,076 podcasts posted in the 90 days to Feb 2023 , out of 3.8M indexed .\""
+    ],
+    "spend": [
+     true,
+     "$3.25 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "media",
+   "kind": "question",
+   "lab": "lab_ebedd891d381",
+   "status": "review",
+   "spent": 0.0276,
+   "promises": {
+    "record": [
+     true,
+     "record: 6 entries, each as it was written (head 7b73186406e0); files: 2 the lab wrote, checked against the record; tracekit: proof/research-27eb2723b9fb.tkb (research, 21 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "787356.0 read from clm_0de6a4ab0a1e (data)"
+    ],
+    "spend": [
+     true,
+     "$0.03 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "software",
+   "kind": "idea",
+   "lab": "lab_0162ae768442",
+   "status": "review",
+   "spent": 2.8705,
+   "promises": {
+    "record": [
+     true,
+     "record: 134 entries, each as it was written (head f44389d36f47); files: 13 the lab wrote, checked against the record; tracekit: proof/research-0c5de43ff280.tkb (research, 612 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "45 of 45 hold"
+    ],
+    "report": [
+     false,
+     "8 cited sentences; states 20, which its cited claims do not hold: \"First customer: an engineering lead at a 6-20 engineer company on a paid GitHub plan, already complaining publicly about flaky CI (the Hacker News search shows \""
+    ],
+    "spend": [
+     true,
+     "$2.87 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "software",
+   "kind": "question",
+   "lab": "lab_8c33f5a3817e",
+   "status": "review",
+   "spent": 0.0615,
+   "promises": {
+    "record": [
+     true,
+     "record: 8 entries, each as it was written (head e3ae677a79ff); files: 2 the lab wrote, checked against the record; tracekit: proof/research-e073a1621534.tkb (research, 31 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "1 of 1 hold"
+    ],
+    "answer": [
+     true,
+     "no number: Stopped after 3 turns in a row in which no tool call worked"
+    ],
+    "spend": [
+     true,
+     "$0.06 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "science",
+   "kind": "idea",
+   "lab": "lab_f27073b62bfa",
+   "status": "review",
+   "spent": 3.3341,
+   "promises": {
+    "record": [
+     true,
+     "record: 133 entries, each as it was written (head e4d1f0866b4d); files: 11 the lab wrote, checked against the record; tracekit: proof/research-7b25fc83a3b8.tkb (research, 559 signed records, verified); tracekit: proof/research-8329f9c97aae.tkb (research, 27 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "42 of 42 hold"
+    ],
+    "report": [
+     true,
+     "8 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.33 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "2 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "science",
+   "kind": "question",
+   "lab": "lab_009a5d75e555",
+   "status": "review",
+   "spent": 0.1095,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 73ddb6751eff); files: 2 the lab wrote, checked against the record; tracekit: proof/research-9f85b5eb3b86.tkb (research, 41 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "2 of 2 hold"
+    ],
+    "answer": [
+     true,
+     "145.0 read from clm_ec758a2f08a4 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.11 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "public",
+   "kind": "idea",
+   "lab": "lab_1fa346cbc676",
+   "status": "review",
+   "spent": 3.1269,
+   "promises": {
+    "record": [
+     true,
+     "record: 131 entries, each as it was written (head a85ea74a51e2); files: 10 the lab wrote, checked against the record; tracekit: proof/research-54266b36c61a.tkb (research, 598 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "36 of 36 hold"
+    ],
+    "report": [
+     true,
+     "6 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$3.13 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "claude-code:claude-sonnet-5-5",
+   "field": "public",
+   "kind": "question",
+   "lab": "lab_83af47359fac",
+   "status": "review",
+   "spent": 0.0476,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 69cff10fd666); files: 2 the lab wrote, checked against the record; tracekit: proof/research-db735600276f.tkb (research, 33 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "2 of 2 hold"
+    ],
+    "answer": [
+     true,
+     "281.0 read from clm_4202d45d5a91 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.05 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  }
+ ],
+ "complete": true,
+ "paused": null
+}

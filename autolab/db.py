@@ -66,7 +66,7 @@ ADDED = [("labs", "target", "TEXT NOT NULL DEFAULT 'mvp'"), ("labs", "title", "T
          ("tasks", "check_note", "TEXT"), ("tasks", "judge", "TEXT"), ("claims", "status", "TEXT NOT NULL DEFAULT 'verified'"),
          ("claims", "note", "TEXT"), ("tasks", "facts", "TEXT"), ("labs", "tests", "TEXT"),
          ("labs", "sim", "TEXT"), ("labs", "ops", "TEXT"), ("labs", "run", "TEXT"), ("labs", "resume", "TEXT"),
-         ("tasks", "notes", "TEXT")]
+         ("tasks", "notes", "TEXT"), ("cycles", "fixed_briefing", "TEXT")]
 JSON_FIELDS = {"body", "basis", "options", "decision", "critique", "scores", "contract", "build", "skills", "params",
                "judge", "review", "facts", "tests", "sim", "ops", "resume", "data"}
 # JSON_FIELDS are decoded by column name in every table, so a name here must be a JSON column wherever it appears

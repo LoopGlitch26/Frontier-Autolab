@@ -1,0 +1,840 @@
+{
+ "models": [
+  "dry"
+ ],
+ "fields": [
+  "health",
+  "finance",
+  "energy",
+  "education",
+  "legal",
+  "hardware",
+  "food",
+  "logistics",
+  "media",
+  "software",
+  "science",
+  "public"
+ ],
+ "dry": true,
+ "labs": [
+  {
+   "model": "dry",
+   "field": "health",
+   "kind": "idea",
+   "lab": "lab_c6d3058a7e7c",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head f49ffc420c86); files: 13 the lab wrote, checked against the record; tracekit: proof/research-3869bb45a4a3.tkb (research, 459 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "25 of 25 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "health",
+   "kind": "question",
+   "lab": "lab_98b32603bac9",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head a459e322319a); files: 2 the lab wrote, checked against the record; tracekit: proof/research-a2a7f2ac1519.tkb (research, 44 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_3a4ae1f7be9f (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "finance",
+   "kind": "idea",
+   "lab": "lab_7dac6d4854b4",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head e952f316f4fe); files: 13 the lab wrote, checked against the record; tracekit: proof/research-eaf18f4d736e.tkb (research, 464 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "26 of 26 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "finance",
+   "kind": "question",
+   "lab": "lab_a5576291be94",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head c4d68261027a); files: 2 the lab wrote, checked against the record; tracekit: proof/research-0fca2c4ee4b0.tkb (research, 47 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_c0713e63dc29 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "energy",
+   "kind": "idea",
+   "lab": "lab_dcea90fc1d32",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head d59d69f72181); files: 13 the lab wrote, checked against the record; tracekit: proof/research-5b67a4d2eb60.tkb (research, 449 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "24 of 24 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "energy",
+   "kind": "question",
+   "lab": "lab_25a176594d16",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 845ca2a74be7); files: 2 the lab wrote, checked against the record; tracekit: proof/research-d380bf869982.tkb (research, 44 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_ffeeb3e7c554 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "education",
+   "kind": "idea",
+   "lab": "lab_0a8f26c87faa",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 96 entries, each as it was written (head 56b419230625); files: 10 the lab wrote, checked against the record; tracekit: proof/research-5bd8bc594ac7.tkb (research, 357 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "21 of 21 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "education",
+   "kind": "question",
+   "lab": "lab_d9fa46a355d3",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 467867af57dc); files: 2 the lab wrote, checked against the record; tracekit: proof/research-5be6a83b882a.tkb (research, 47 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_763bb73120d4 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "legal",
+   "kind": "idea",
+   "lab": "lab_47d9600b598d",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 129 entries, each as it was written (head 1a34f0d530b3); files: 13 the lab wrote, checked against the record; tracekit: proof/research-c37b07130a81.tkb (research, 448 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "23 of 23 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "legal",
+   "kind": "question",
+   "lab": "lab_8aa94fdb9b9b",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head f0774bdd35a7); files: 2 the lab wrote, checked against the record; tracekit: proof/research-e303c253abe0.tkb (research, 44 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_5a7cc853734f (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "hardware",
+   "kind": "idea",
+   "lab": "lab_dd92ad0c0d79",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head 96497df11def); files: 13 the lab wrote, checked against the record; tracekit: proof/research-ad5c6ebede4a.tkb (research, 449 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "24 of 24 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "hardware",
+   "kind": "question",
+   "lab": "lab_6625775e858d",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 4427c529202b); files: 2 the lab wrote, checked against the record; tracekit: proof/research-96680222c2b4.tkb (research, 39 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "3 of 3 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_8f29ba2db72a (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "food",
+   "kind": "idea",
+   "lab": "lab_2bacfa2c0439",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 98 entries, each as it was written (head a7d58be2a5c3); files: 10 the lab wrote, checked against the record; tracekit: proof/research-678e45f4f745.tkb (research, 361 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "22 of 22 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "food",
+   "kind": "question",
+   "lab": "lab_3cc8e21d5d43",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 197beda3e8fa); files: 2 the lab wrote, checked against the record; tracekit: proof/research-e094c6dd71a4.tkb (research, 47 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_11c5711a4757 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "logistics",
+   "kind": "idea",
+   "lab": "lab_ac3f42b0c2ba",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head 9544be030948); files: 13 the lab wrote, checked against the record; tracekit: proof/research-aa1d42a59043.tkb (research, 509 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "33 of 33 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "logistics",
+   "kind": "question",
+   "lab": "lab_9fd122cb9c04",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 104e55330eea); files: 2 the lab wrote, checked against the record; tracekit: proof/research-4d5a5cc6382e.tkb (research, 39 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "3 of 3 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_14d54c75f9dc (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "media",
+   "kind": "idea",
+   "lab": "lab_bd945e4a7624",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 123 entries, each as it was written (head 4668615b2057); files: 13 the lab wrote, checked against the record; tracekit: proof/research-fc55fa51e4c4.tkb (research, 391 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "17 of 17 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "media",
+   "kind": "question",
+   "lab": "lab_8f6a778c54c3",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 154907eebeb4); files: 2 the lab wrote, checked against the record; tracekit: proof/research-389f951ecab1.tkb (research, 44 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_99b6c92458a9 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "software",
+   "kind": "idea",
+   "lab": "lab_48415b5601d1",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head c31ed1abc446); files: 13 the lab wrote, checked against the record; tracekit: proof/research-c99495c33b50.tkb (research, 499 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "31 of 31 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "software",
+   "kind": "question",
+   "lab": "lab_96b59e67f53a",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 04f2c948fcbc); files: 2 the lab wrote, checked against the record; tracekit: proof/research-3f700a0fb2f8.tkb (research, 44 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_bdee19b86f29 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "science",
+   "kind": "idea",
+   "lab": "lab_1c27310df191",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head e46624433e9d); files: 13 the lab wrote, checked against the record; tracekit: proof/research-c0049e0a95fc.tkb (research, 444 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "23 of 23 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "science",
+   "kind": "question",
+   "lab": "lab_ba63d82eeac9",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 74d54784975c); files: 2 the lab wrote, checked against the record; tracekit: proof/research-dcbff30f069d.tkb (research, 37 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "2 of 2 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_c29844af6050 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "public",
+   "kind": "idea",
+   "lab": "lab_f409fb778810",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 127 entries, each as it was written (head 357c6f10adc0); files: 13 the lab wrote, checked against the record; tracekit: proof/research-25c92a98b6e4.tkb (research, 449 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "24 of 24 hold"
+    ],
+    "report": [
+     true,
+     "4 cited sentences"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $4.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  },
+  {
+   "model": "dry",
+   "field": "public",
+   "kind": "question",
+   "lab": "lab_df9c45924fde",
+   "status": "review",
+   "spent": 0.0,
+   "promises": {
+    "record": [
+     true,
+     "record: 10 entries, each as it was written (head 1df293dc823d); files: 2 the lab wrote, checked against the record; tracekit: proof/research-b6a6e5d483af.tkb (research, 44 signed records, verified)"
+    ],
+    "claims": [
+     true,
+     "4 of 4 hold"
+    ],
+    "answer": [
+     true,
+     "5.0 read from clm_3e953b3d56d9 (data)"
+    ],
+    "spend": [
+     true,
+     "$0.00 of $1.00"
+    ],
+    "ended": [
+     true,
+     "review"
+    ],
+    "signed": [
+     true,
+     "1 stages, 0 steps not signed"
+    ]
+   }
+  }
+ ],
+ "complete": true,
+ "paused": null
+}

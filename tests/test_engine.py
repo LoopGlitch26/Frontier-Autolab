@@ -63,6 +63,29 @@ class EngineTests(unittest.TestCase):
         self.assertIn("## Citation check (by code)", report)
         self.assertTrue(detail["activity"] and detail["tools"])
 
+    def test_the_decision_report_says_what_the_company_kills_and_keeps(self):
+        d = {"company": "Co", "thesis": "t", "kills": ["the backup bet"], "keeps": ["the evidence base"],
+             "kill_criteria": ["fewer than 5 of 30 pay"]}
+        report = engine_mod.decision_md({"label": "2008"}, d, {})
+        self.assertIn("- the backup bet", report.split("## Kills")[1].split("##")[0])
+        self.assertIn("- the evidence base", report.split("## Keeps")[1].split("##")[0])
+
+    def test_a_history_lab_uses_the_briefings_it_was_given(self):
+        given = [f"Briefing for era {k}: only what was public then." for k in (1, 2)]
+        lab_id = self.engine.create_lab("become the era's most important company", world="history", model="dry",
+                                        target="validate", independence="independent", cycles=2, briefings=given)
+        lab = wait_for(self.engine, lab_id, {"review", "failed"})
+        self.assertEqual(lab["status"], "review", self.engine.timeline(lab_id)[-1])
+        self.assertEqual([c["briefing"] for c in self.engine.lab(lab_id)["cycles"]], given)
+        logged = [e["body"]["data"] for e in self.engine.db.all("SELECT body FROM timeline WHERE lab_id = ? AND kind = "
+                                                                "'output' ORDER BY seq", lab_id)
+                  if e["body"].get("title") == "World briefing"]
+        self.assertEqual([d["fixed"] for d in logged], [True, True])
+        with self.assertRaises(ValueError):  # one for each era
+            self.engine.create_lab("x", world="history", model="dry", cycles=2, briefings=given[:1])
+        with self.assertRaises(ValueError):  # a founder lab researches its own world
+            self.engine.create_lab("x", world="founder", model="dry", cycles=2, briefings=given)
+
     def test_the_same_key_never_starts_a_second_lab(self):
         a = self.engine.create_lab("x market", model="dry", independence="independent", cycles=1, key="k1")
         b = self.engine.create_lab("x market", model="dry", independence="independent", cycles=1, key="k1")
@@ -289,6 +312,16 @@ class EvidenceTests(unittest.TestCase):
 
     def test_numbers_apply_scale_words(self):
         self.assertEqual(numbers("raised $9 million from 2,000 firms at 78%"), [9e6, 2000.0, 78.0])
+        from autolab.engine import stray_numbers
+        # 12-09: a source's "3.8mn podcasts" was read as 3.8, and a report's cited "3.8M" flagged as unbacked
+        self.assertEqual(numbers("3.8mn podcasts, a $2bn round"), [3.8e6, 2e9])
+        self.assertEqual(stray_numbers("out of 3.8M indexed", [{"content": "They have 3.8mn podcasts.", "value": None}]),
+                         [])
+        # lower case only: "MN" after a number is Minnesota or a count, not millions (review of #7)
+        self.assertEqual(numbers("Minneapolis 55401 MN"), [55401.0])
+        self.assertEqual(stray_numbers("We will pilot with 3 MN dental clinics", []), [])
+        from autolab.engine import arithmetic_errors
+        self.assertEqual(arithmetic_errors("30 x 100,000 = 3mn"), (1, []))  # the sum's own reader knows "mn" too
 
     def test_a_recheck_marks_a_quote_stale_when_its_source_changed(self):
         self.tool("cite", source_id=self.src["id"], quote="Teams spend about $1,200 per month on contractors.")

@@ -1,0 +1,36 @@
+- [1990] When a layer is gated by policy rather than technology (AUP bans), the gap tends to close; bet on the layer and treat the regulation as a timing risk, not a blocker.
+- [1990] A 'free workaround' competitor (UUCP) may be the seed of the winning business, so check whether workaround operators are the real competitors to join or become.
+- [1990] Layer-level bets are right on direction but wrong on capital scale: the winners raised far more than seed money, so staged tests and a path to larger financing matter as much as the thesis.
+- [1990] Be wary of choices that match known outcomes; require pre-decision evidence (T1 costs, UUCP prices, AUP text) so the call is defensible without hindsight.
+- [1996] Pick the layer that a new risk creates (trust and security), but expect the winners to productize and raise large capital quickly; a services wedge needs a credible path to software.
+- [1996] A policy gate closing (NSFNET retirement) means the previous layer is commoditized. Re-aim at the next bottleneck rather than defending access.
+- [1996] Pre-decision spend evidence was missing, so a cheap, staged buyer test with explicit kill criteria was the right discipline for an unproven wedge.
+- [1996] Capability events like the SSL break matter as purchasing triggers only when they hit buyers. Later worms and viruses (Melissa, Code Red) did that, so timing the wedge to buyer pain matters more than to research news.
+- [2002] A hard regulatory deadline does not guarantee paid demand when enforcement is soft and free guidance and templates exist. Check enforcement and the free substitute before choosing the wedge.
+- [2002] Match the wedge to the buyer who can pay recurring fees. Security and compliance subscriptions scaled with larger or more exposed buyers, not with tiny practices.
+- [2002] When a thin wedge and a recurring-product thesis disagree, as the CTO and CSO dissents argued, weigh the dissent heavily. Verified buyer pain (worms) tends to outlast a speculative deadline.
+- [2002] A good layer thesis with a poor entry customer scores middling. Stage tests with explicit kill criteria, as the board did, limit the cost of the wrong first customer.
+- [2008] When a platform owner is about to publish its terms, treat the terms as the central crux and prefer tests whose outcome survives either answer; here the owner took distribution and billing, so a layer that depended on gaps was thin.
+- [2008] A real pain (device fragmentation) can be won by a different delivery shape: the winners were software and remote device queues that scale at near-zero marginal cost, not a manual per-report service with a hardware kit. Pick the scalable form before the service form.
+- [2008] A weak entry customer (small agencies buying once per launch) can sink a correct layer thesis; test repeat purchase and budget ownership before device capital.
+- [2008] Macro shocks (the 2008 credit freeze) hit discretionary services buyers first; stage tests so that a freeze costs only weeks of spend, and favor buyers whose spend rises when conditions worsen.
+- [2014] When a regulation shifts liability, the durable layer is continuous automated evidence, not point-in-time reports. Pick the software form first, as the CTO dissent argued.
+- [2014] Platform owners bundle the basic compliance paperwork (BAAs, guidance), so defensibility lies in cross-vendor independence and workflow, not in the paperwork itself.
+- [2014] A second shock may outgrow the first trigger: GDPR and Safe Harbor's fall made data-location and privacy compliance bigger than HIPAA readiness, so weigh dissent that names the larger layer.
+- [2014] Calibrated staged tests with kill criteria limit the cost of a wrong entry customer, but the entry customer (cash-poor startups) still caps the signal; test with buyers who carry recurring budgets.
+- [2020] When a capability curve is visibly bending (pretrained language models), the layer that follows (evaluation and trust) tends to become a category. The open question is the entry customer and the timing, not the direction.
+- [2020] A call that explicitly shifts the first buyer away from long-cycle, data-restricted insurers toward mid-size buyers and in-environment software is a better design, but a seed-stage service wedge still faces the free-vendor-pilot substitute, so measure willingness to pay before building.
+- [2020] Platform owners bundle basic evaluation and tooling within about a year (SageMaker Clarify, Model Cards). Defensibility lies in independence from the vendor being judged and in cross-vendor workflow.
+- [2020] Macro shocks can swamp a niche thesis. The pandemic accelerated digitisation more than any single trigger, so staged tests with kill criteria that cost weeks, not quarters, preserve the ability to pivot.
+- [Now] When the self-dissent shows a rival bet scoring higher, the override needs evidence, not narrative; otherwise run the higher-scoring bet in parallel as a cheap test.
+- [Now] Name and size the first buyer before choosing a wedge; a segment defined by 3+ agents across 2+ clouds may not exist at useful volume, so count it first with a no-spend list build.
+- [Now] A defensibility claim that depends on cross-vendor independence should be tested against the platform-bundling forecast you yourself make (60% native report); design the test so it pays off even if bundling happens.
+- [Now] Cheap staged tests with explicit kill criteria are good discipline, but also set a pass probability that justifies even small spend, and check access friction (customer-environment permissions) before outreach.
+- [2032] In a forecast cycle, derive the layer from that cycle's own briefing. Carrying forward last cycle's thesis without a check against the new facts is imported conviction, not analysis.
+- [2032] Clean the crux ledger when the era changes. Stale questions from other cycles (UUCP, NSFNET) dilute the live cruxes and hide which unknowns actually matter.
+- [2032] Choosing no bet is only defensible if a cheap, scoreable test is funded alongside it. When the self-dissent offers a test (the interconnection screen), run it in parallel rather than defer.
+- [2032] Do not pair one thesis with two unrelated first customers. Name one buyer and count them first, with prediction dates inside the cycle's own horizon.
+- [2040] In a forecast cycle, derive the layer from that cycle's briefing and clean the crux ledger of stale eras. That kept this call from importing last cycle's conviction.
+- [2040] An information wedge on a physical bottleneck is exposed to the argument that the value sits in the bottleneck itself. Test whether the data is non-public or cross-source before treating a sheet as a business.
+- [2040] A wedge built from public data needs a kill test against free substitutes (portals plus an AI assistant), and that test should run before any paid outreach.
+- [2040] A single-publisher extrapolation can justify a count, not a build. Keep spend to no-cost list builds with numeric stop thresholds until a buyer is counted and shows willingness to pay.
