@@ -25,11 +25,11 @@ The page refuses a question to an agent with no room left (`Engine.chat`), by th
 
 ## Why this shape
 
-Calls run three at a time (department memos, board positions, bets). Each used to check the cap against the same
-spending, so three calls on a $1.00 cap were each given $1.00. Holding the budget makes what is in flight count
-before the next call starts. The $2 limit is above the costliest real call (an idea turn that cost $1.71 on 12-04),
-so it cuts nothing real; on a $5 cap three calls still run side by side. Near the cap, calls take turns instead of
-asking the person early.
+Calls run side by side (three board positions at once, up to five bets researched at once; department memos one at a
+time since they stopped herding). Each used to check the cap against the same spending, so three calls on a $1.00 cap
+were each given $1.00. Holding the budget makes what is in flight count before the next call starts. The $2 limit is
+above the costliest real call (an idea turn that cost $1.71 on 12-04), so it cuts nothing real; on a $5 cap several
+calls still run side by side. Near the cap, calls take turns instead of asking the person early.
 
 ## Proofs and checks
 

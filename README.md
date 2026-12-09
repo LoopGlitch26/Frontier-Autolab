@@ -67,7 +67,7 @@ Python 3.9 or later and git. Nothing else is required.
 
 ```sh
 python3 -m venv ~/.autolab-env
-~/.autolab-env/bin/pip install "git+https://github.com/LoopGlitch26/Frontier-Autolab"
+~/.autolab-env/bin/pip install "git+https://github.com/Cygnux-Labs/Frontier-Autolab"
 ~/.autolab-env/bin/autolab serve      # then open http://127.0.0.1:7341
 ```
 

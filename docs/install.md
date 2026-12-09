@@ -11,7 +11,7 @@ Python 3.9 or later and git; nothing else is required. Install it in a virtual e
 
 ```sh
 python3 -m venv ~/.autolab-env
-~/.autolab-env/bin/pip install "git+https://github.com/LoopGlitch26/Frontier-Autolab"
+~/.autolab-env/bin/pip install "git+https://github.com/Cygnux-Labs/Frontier-Autolab"
 ~/.autolab-env/bin/autolab serve      # then open http://127.0.0.1:7341
 ```
 
@@ -77,4 +77,4 @@ A real model in `spectrum` or `mmm-bench` needs `--approve` and spends up to `--
 ## Known limits
 
 What has not been run for real yet, and how to test it, is listed in
-[docs/not-yet-tested.md](https://github.com/LoopGlitch26/Frontier-Autolab/blob/main/docs/not-yet-tested.md).
+[docs/not-yet-tested.md](https://github.com/Cygnux-Labs/Frontier-Autolab/blob/main/docs/not-yet-tested.md).

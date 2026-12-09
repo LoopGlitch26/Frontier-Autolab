@@ -13,7 +13,7 @@ Each claim the paper may make, with its numbers and where they come from. Status
 | A3 | A claim checker for anyone's claims reads the cited source and checks the quote and number by code | 19 of 20 public-data answers hold; the one that doesn't was our own, rounded by a bug since fixed | [docs/not-yet-tested.md](../../docs/not-yet-tested.md) (claim checker row) | measured |
 | A4 | The spend cap's rules hold under any interleaving of calls | proved in Lean (`formal/Autolab.lean`, section 9); 600 generated sequences checked against the Python | [docs/architecture/spend.md](../../docs/architecture/spend.md) | measured |
 | A5 | A provider that checks its budget only between turns can pass a cap in one reply; bounding a reply's length by its budget closes it | before: 2 of 6 question labs ended at $1.33 and $1.38 on a $1.00 cap, each from one ~128,000-token reply; after: the bound, unit-tested, and checked live (a 600-word essay stopped at 19 words) | [results/fact-rounds.md](results/fact-rounds.md), spend.md | measured (the fix on a real lab: planned) |
-| A6 | The test suite passes on two systems | 417 tests on macOS (Python 3.9) and Linux (Python 3.12, no network; 46 that need Docker or Chrome skipped) | `python3 -m unittest discover -s tests` | measured |
+| A6 | The test suite passes on two systems | 426 tests pass on macOS (Python 3.9; 21 that need Docker or Chrome skipped), 2026-12-09; the 417 of release 0.2.0 also on Linux (Python 3.12, no network; 46 skipped) | `python3 -m unittest discover -s tests` | measured |
 
 ## B. Accuracy and proof on sealed fact questions
 
@@ -30,7 +30,7 @@ Each claim the paper may make, with its numbers and where they come from. Status
 | # | Claim | Numbers | Evidence | Status |
 | --- | --- | --- | --- | --- |
 | C1 | A model's judgment of startups can't be validated on history: it remembers the outcomes | 171 YC companies 2016-2019; AUC on 111 held out: Opus given the name only 0.853, given the launch post 0.856 (difference +0.003, 95% interval -0.075 to +0.081); base rate 0.475 | [../notes/2026-12-04-findings.md](../notes/2026-12-04-findings.md) §1 | measured |
-| C2 | One LLM judging of a bet is noisy, and keeping the best of several is inflated by luck | 9 judgings of one bet: standard deviation about 7; a kept 68.5 confirmed at 58.6 | findings §2 | measured |
+| C2 | One LLM judging of a bet is noisy, and keeping the best of several is inflated by luck | 9 judgings of one bet: 48.2 to 71.3, standard deviation about 7, while the lab had kept 68.5; four means of three judgings: 57.4 to 59.3; another bet screened at 69.5 confirmed at 58.6 | findings §2 | measured |
 | C3 | A for-and-against judge is lopsided when missing evidence counts against an idea | 120 arguments: for with evidence 3.42 of 7, against with evidence 4.59, against citing nothing 5.33 | findings §3 | measured |
 | C4 | Agent departments herd, and one rule stops it | 11 of 11 proposals one idea; with one department at a time and a market refused once taken, 11 of 11 different markets in three runs | findings §4 | measured |
 | C5 | Asking the board to write its cruxes first widens what its reasoning covers | 10 decisions: areas covered 32.1% to 41.5% (4.5 to 5.8 of 14); 6 up, 0 down; the pick kept in 7 | [../notes/2026-12-07-cruxes-experiment.md](../notes/2026-12-07-cruxes-experiment.md) | measured (a clean arm: planned) |
