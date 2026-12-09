@@ -1,0 +1,12 @@
+{
+ "name": "Overdue",
+ "headline": "Know what a late invoice owes you, and ask for it in one click",
+ "for_whom": "For small contractors who wait months to be paid by public agencies.",
+ "price_monthly": 49,
+ "features": [
+  "Interest owed on a late invoice, worked out from its amount, days late and the legal rate",
+  "A polite payment reminder that states the amount due",
+  "Built from a dry run of the lab's offline template, not by a model"
+ ],
+ "cta": "Start free"
+}

@@ -1,5 +1,8 @@
 # Frontier Autolab
 
+**Run the app:** `pip install "git+https://github.com/LoopGlitch26/Frontier-Autolab"`, then `autolab serve` and open
+http://127.0.0.1:7341 ([install and first run](docs/install.md)). This page describes the research behind it.
+
 **A multi-agent startup that reinvents itself across fifty years of technology history.**
 
 Sixteen named roles are represented in the simulation for one company. It lives through 1990–2020 as *training*: in each era it decides using only what was knowable then. A historian-judge then reveals what actually happened, scores the call, and writes lessons into a Playbook that carries into the next era. From 2026 the org forecasts 2032 and 2040, where there is no answer key. Orchestration differs by run; consult each run's methodology before treating role voices as independent agents.
@@ -105,6 +108,7 @@ Details: [docs/methodology.md](docs/methodology.md).
 ```
 prompts/            charter.md + the exact instructions given to agents in run 001
 harness/            Python API harness for new runs (Anthropic API)
+autolab/            the Autolab app: daemon, engine, model providers and interface (python3 -m autolab serve)
 runs/run-001/       every briefing, memo, board decision and reveal from run 001
   eras/E1..E9/      world_briefing.md, memo_{frontier,product,market}.md, board_decision.md, reveal.md
   playbook.md       the lessons as they accumulated
@@ -116,7 +120,9 @@ runs/run-003/       qualitative run records, company state, Playbook, synthesis
 runs/run-004/       multi-context role simulation; era briefs, department memos, critiques, decisions, audits
 results/            score exports for runs 001–004, results_page.html
 paper/              LaTeX source and PDF of the pilot-study paper
-docs/               methodology, run notes, limitations and v2 plan
+docs/               methodology, run notes, limitations and v2 plan, what is not yet tested for real
+docs/architecture/  how the app is built, what must always hold and how each is checked, design decisions
+formal/             Lean proofs of the simulation's rules and the spend cap, checked against the Python
 ```
 
 ## License
