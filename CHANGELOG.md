@@ -6,6 +6,14 @@
   ("a tool for worth building bookkeeping clinics"); they now name the goal.
 - The README opens on a GIF of a dry run, start to finish.
 
+## Unreleased
+
+- **Install in one line:** paste one sentence into a coding agent and it installs Frontier Autolab, checks it on the
+  free offline model and starts it, following [docs/agent-install.md](docs/agent-install.md).
+- The repository is now github.com/Cygnux-Labs/Frontier-Autolab, and `CITATION.cff` sits at its root.
+- Removed what the papers replaced: the pilot's old README, paper outline and v2 plan, and a `requirements.txt` that
+  only the pilot's API harness needed (the app has no dependencies; `harness/` asks for `anthropic` when it needs it).
+
 ## 0.2.0, the first release of the app
 
 Frontier Autolab as an app you install and run: a team of AI agents that turns a goal into a researched, judged and

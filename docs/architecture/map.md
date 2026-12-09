@@ -110,7 +110,7 @@ Frontier Autolab
 │   │        (the export's verify.py and the bundles' trust file)
 │   └── next: PCM messages between roles; Causeway investigation;
 │            Tracekit-box as a sandbox on Linux; signed grading of roles
-├── G. Research of the century                           → ../paper-outline.md
+├── G. Research of the century                           → ../../paper/autolab/README.md
 │   ├── done: an MMM-style bench (`python -m autolab mmm-bench`): one lab per sector under Make Me a
 │   │        Million-Bench's rules, research to product to 24 simulated months, a leaderboard like theirs;
 │   │        MMM's measures applied to our 14 real runs (paper/notes/2026-12-06-mmm-methods.md)

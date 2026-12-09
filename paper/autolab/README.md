@@ -41,7 +41,7 @@ is worth once memory of the outcomes is ruled out.
 | [related-work.md](related-work.md) | Prior work to cite, each marked checked or to check |
 
 The earlier pilot (runs 001 to 004, one model playing sixteen roles across 1990 to 2040, scored by a judge) is a
-separate, simpler system: [../main.tex](../main.tex), [../../docs/paper-outline.md](../../docs/paper-outline.md).
+separate, simpler system: [../main.tex](../main.tex), [../../docs/methodology.md](../../docs/methodology.md).
 Mention it in one paragraph as the pilot that led here; none of its scores are evidence for this paper.
 
 ## Rules for writing it

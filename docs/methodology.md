@@ -80,7 +80,8 @@ In Run 001 the total (0–100) is the judge's overall judgement, not a sum of th
 - Run 004's mean scores were 66 across training eras E1–E6, 66 for the live E7 era, and 67 across forecasts E8–E9. The three modes use different rubrics; compare them only within mode. Scores are subjective judgments, not empirical outcome measurements.
 - The Python API harness in `../harness/` is a separate implementation and was not used to produce Runs 002–004.
 - Run 003's E6 reveal covers 2020–2025 rather than the protocol's Jan 2020 – Aug 2026 window.
-- Runs 002–004 were probably generated with Run 001's records visible; see [limitations-and-v2.md](limitations-and-v2.md).
+- Runs 002–004 were probably generated with Run 001's records visible. The controlled rerun of this test (fixed
+  briefings, one model, a blind outside judge) is in [../paper/autolab/results/eras/](../paper/autolab/results/eras/README.md).
 
 ## 8. Reporting conventions
 
