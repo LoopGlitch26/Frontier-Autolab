@@ -3,6 +3,7 @@ import ipaddress
 import json
 import os
 import pathlib
+import re
 import socket
 import stat
 import subprocess
@@ -15,7 +16,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from unittest import mock
 
 from autolab.keys import KeyStore
-from autolab.providers import AnthropicAPI, ClaudeCode, OpenAICompatible, ProviderError, UsageLimit
+from autolab.providers import AnthropicAPI, ClaudeCode, Mock, OpenAICompatible, ProviderError, UsageLimit
 from autolab.web import FollowPermanentRedirects, LiveWeb, check_public, is_public, page_text, sendable, title_of
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
@@ -499,6 +500,15 @@ class FetchTests(unittest.TestCase):
         handler = FollowPermanentRedirects()
         with self.assertRaisesRegex(ValueError, "not a public internet address"):
             handler.redirect_request(None, None, 302, "Found", {}, "http://192.168.1.1/")
+
+
+class OfflineModelTests(unittest.TestCase):
+    def test_a_quick_start_names_the_goal_not_its_own_words(self):
+        app = (REPO / "autolab" / "ui" / "app.js").read_text(encoding="utf-8")
+        starts = re.findall(r'\}, "([^"]+)"\]', app[app.index('<div class="starts">'):])
+        self.assertEqual(len(starts), 5)
+        for text in starts:  # "Find a startup worth building in ..." titled a lab "Worth building clinics lab"
+            self.assertEqual(Mock._topic({"goal": text + "bookkeeping for small clinics"}), "bookkeeping clinics", text)
 
 
 class LiveSearchTests(unittest.TestCase):

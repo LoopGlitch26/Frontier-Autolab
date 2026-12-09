@@ -11,7 +11,9 @@
 
 [Install](#install) · [Proof you can check](#proof-you-can-check) · [How it works](#how-it-works) · [Docs](docs/install.md) · [Changelog](CHANGELOG.md) · [The research](#the-research-behind-it)
 
-<img src="docs/images/overview.png" alt="A lab's overview: the board's pick and its score, the proof panel (claims proven, the record intact, spend) and how the lab got there" width="900">
+<img src="docs/images/demo.gif" alt="A dry run from start to finish: a goal typed in, the lab's two questions answered, the board's pick with its proof panel, the task tree, the bets, a quote found word for word in its saved source, the agents, the built code and the results" width="900">
+
+<sub>A free dry run on the offline model, start to finish in 30 seconds. Real models research the live web.</sub>
 
 </div>
 

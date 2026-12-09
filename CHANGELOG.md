@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- **Fixed:** a dry run started from a New lab quick start named its lab and bets after the quick start's own words
+  ("a tool for worth building bookkeeping clinics"); they now name the goal.
+- The README opens on a GIF of a dry run, start to finish.
+
 ## 0.2.0, the first release of the app
 
 Frontier Autolab as an app you install and run: a team of AI agents that turns a goal into a researched, judged and

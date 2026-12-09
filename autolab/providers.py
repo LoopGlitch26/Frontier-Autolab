@@ -326,7 +326,9 @@ ANGLES = ["a narrow tool for one buyer", "a verification step others depend on",
           "a service that becomes software", "a marketplace for scarce expertise", "an API other builders embed",
           "a compliance workflow buyers must run", "a pricing and risk engine"]
 FILLER = {"find", "startup", "startups", "build", "what", "should", "validate", "tool", "with", "that", "this", "from",
-          "small", "into", "team", "would"}
+          "small", "into", "team", "would",
+          # the New lab screen's quick starts: "Find a startup worth building in ..." made "worth building clinics"
+          "worth", "building", "idea", "market", "best", "simulated", "replay", "frontier"}
 FIGURE = re.compile(r"[$%]|\d{2,}")
 
 
