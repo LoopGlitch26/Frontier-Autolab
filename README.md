@@ -135,15 +135,15 @@ through the lab's record and files. How it is built, what must always hold and h
 
 ## Status
 
-0.2.0 is the first release of the app. Everything above runs and is tested (427 tests on macOS, and on Linux in CI on
-every change). Not proven yet: whether the board's picks are good businesses (sealed forecasts are scored in 2027),
-real weeks with real customers, and Windows. What has not been run for real, and how to test it:
-[docs/not-yet-tested.md](docs/not-yet-tested.md).
+0.2.0 is the first release of the app. Everything above runs and is tested (432 tests on macOS; on Linux in CI on
+every change, without the 46 that need Docker, Tracekit, Lean or pdftotext). Not proven yet: whether the board's picks
+are good businesses (sealed forecasts are scored in 2027), real weeks with real customers, and Windows. What has not
+been run for real, and how to test it: [docs/not-yet-tested.md](docs/not-yet-tested.md).
 
 ## The research
 
-**This version.** Every claim of the paper on Frontier Autolab, with its evidence and the command that reruns it, is in
-[paper/autolab/](paper/autolab/README.md). In short:
+**This version.** The paper is [arXiv:2609.36739](https://arxiv.org/abs/2609.36739) (version 2). Every claim in it,
+with its evidence and the command that reruns it, is in [paper/autolab/](paper/autolab/README.md). In short:
 
 - Across twelve fields on Claude Sonnet 5.5, every record verified and all 504 claims held at their sources.
 - On sealed fact questions whose answers were computed before any agent ran, the lab was right on 19 of 19, 14 of 21
@@ -154,7 +154,7 @@ real weeks with real customers, and Windows. What has not been run for real, and
   disappeared, and an evidence-first organization picked smaller, testable bets ([results](paper/autolab/results/eras/README.md)).
 
 **The pilot.** *Frontier Autolab: Organizational Memory, Adversarial Dissent and Temporal Leakage in Multi-Agent LLM
-Firms Across Fifty Years of Technological Change* (arXiv:2609.36739) put one simulated company through nine
+Firms Across Fifty Years of Technological Change* ([arXiv:2609.36739v1](https://arxiv.org/abs/2609.36739v1)) put one simulated company through nine
 technology eras from 1990 to 2040. Its source is [paper/main.tex](paper/main.tex), its protocol
 [docs/methodology.md](docs/methodology.md), its runs [runs/run-001..004](runs/) with [score exports](results/), the
 operator's notes [docs/run-001-notes.md](docs/run-001-notes.md), and its harness [harness/](harness/) with the

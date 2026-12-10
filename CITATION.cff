@@ -15,6 +15,17 @@ keywords:
   - verifiable claims
   - startup evaluation
   - LLM-as-a-judge
+preferred-citation:
+  type: article
+  title: "Frontier Autolab: A Proof-Carrying Organization of AI Agents for Researching, Judging and Building Startups"
+  authors:
+    - family-names: Ghosh
+      given-names: Bravish
+      affiliation: Cygnux Labs
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2609.36739"
 references:
   - type: article
     title: "Frontier Autolab: Organizational Memory, Adversarial Dissent and Temporal Leakage in Multi-Agent LLM Firms Across Fifty Years of Technological Change"
@@ -24,4 +35,4 @@ references:
     year: 2026
     identifiers:
       - type: other
-        value: "arXiv:2609.36739"
+        value: "arXiv:2609.36739v1"

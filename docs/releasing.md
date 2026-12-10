@@ -39,10 +39,13 @@ not reserve the name, so publish soon after adding it.
 
 1. On a branch: the new version in `setup.cfg` and `CITATION.cff`, and a `CHANGELOG.md` section with the same version
    listing what changed. Open a pull request and merge it on green CI.
-2. Tag main, only if main's version is the one you mean:
+2. Tag the release pull request's merge commit. Set `P` to that pull request's number and `V` to its version (below,
+   a 0.2.1 merged as #13). It tags nothing unless the pull request is merged, its merge commit is on main, and that
+   commit is the one that set `version = V` (its parent has another), so a wrong `P` stops it too; it says so when it
+   stops:
 
    ```sh
-   V=0.2.0; git fetch origin && git show origin/main:setup.cfg | grep -qx "version = $V" && git tag "v$V" origin/main && git push origin "v$V"
+   P=13; V=0.2.1; M=$(gh pr view "$P" --repo Cygnux-Labs/Frontier-Autolab --json state,mergeCommit --jq 'select(.state=="MERGED") | .mergeCommit.oid'); [ -n "$M" ] && git fetch origin && git merge-base --is-ancestor "$M" origin/main && git show "${M}:setup.cfg" | grep -qx "version = $V" && [ "$(git show "${M}^1:setup.cfg" | grep -cx "version = $V")" = 0 ] && git tag "v$V" "$M" && git push origin "v$V" || echo "No tag pushed: pull request $P must be merged into main and be the one that sets version $V."
    ```
 
 3. Watch the run (`gh run watch`). A failed test, a tag that doesn't match, or a package that doesn't install and run
