@@ -11,7 +11,7 @@ import os
 import pathlib
 import re
 
-from harness.eras import ERAS
+from .eras import ERAS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 

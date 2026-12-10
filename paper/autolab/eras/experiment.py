@@ -29,8 +29,8 @@ sys.path.insert(0, str(REPO))
 from autolab import bench  # noqa: E402
 from autolab.db import DB, Bus  # noqa: E402
 from autolab.engine import Engine, decision_md, parse_json  # noqa: E402
+from autolab.eras import ERAS  # noqa: E402
 from autolab.providers import ClaudeCode  # noqa: E402
-from harness.eras import ERAS  # noqa: E402
 
 PLAYER = "claude-sonnet-5-5"   # both systems' model: the company and its own judge
 WRITER = "claude-opus-5-5"     # writes the briefings, once, before any run

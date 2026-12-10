@@ -1,0 +1,2 @@
+# The sdist builds the app; the tests need the whole repository (harness/, formal/, runs/), so they stay there.
+prune tests

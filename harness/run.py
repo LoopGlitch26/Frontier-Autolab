@@ -15,8 +15,9 @@ import json
 import pathlib
 from concurrent.futures import ThreadPoolExecutor
 
+from autolab.eras import ERAS, BY_KEY, next_era
+
 from . import prompts
-from .eras import ERAS, BY_KEY, next_era
 from .llm import AnthropicClient, ClaudeCodeClient, MockClient, extract
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

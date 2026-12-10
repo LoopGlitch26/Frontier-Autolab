@@ -46,11 +46,21 @@ class PackageDataTests(unittest.TestCase):
                                str(f.relative_to(pkg)).count("/") == p.count("/") for p in patterns)]
         self.assertEqual(missing, [])
 
-    def test_the_command_and_both_packages_are_declared(self):
+    def test_the_command_and_only_the_app_are_declared(self):
+        """Only `autolab` ships: a generic top-level `harness` installed beside it could clash with another package of
+        that name, and the pilot's harness doesn't run outside a checkout."""
         cfg = configparser.ConfigParser()
         cfg.read(ROOT / "setup.cfg")
         self.assertIn("autolab = autolab.__main__:main", cfg["options.entry_points"]["console_scripts"])
-        self.assertEqual([p.strip() for p in cfg["options"]["packages"].split(",")], ["autolab", "harness"])
+        self.assertEqual([p.strip() for p in cfg["options"]["packages"].split(",")], ["autolab"])
+
+    def test_the_app_imports_nothing_from_the_paper_harness(self):
+        """harness/ isn't installed, so an import of it from the app works in a checkout and breaks once installed."""
+        offenders = [str(f.relative_to(ROOT)) for f in (ROOT / "autolab").rglob("*.py")
+                     if "templates" not in f.parts
+                     and any(line.lstrip().startswith(("import harness", "from harness"))
+                             for line in f.read_text().splitlines())]
+        self.assertEqual(offenders, [])
 
 
 if __name__ == "__main__":

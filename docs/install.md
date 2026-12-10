@@ -6,15 +6,17 @@ computed by code, and the whole record can be checked offline by anyone.
 
 ## Install
 
-Python 3.9 or later and git; nothing else is required. Install it in a virtual environment, which works everywhere
-(Debian and Ubuntu refuse a system-wide `pip install`, and macOS's own Python has no `pip` on the path):
+Python 3.9 or later; nothing else is required. Install it in a virtual environment, which works everywhere (Debian
+and Ubuntu refuse a system-wide `pip install`, and macOS's own Python has no `pip` on the path):
 
 ```sh
 python3 -m venv ~/.autolab-env
-~/.autolab-env/bin/pip install "git+https://github.com/Cygnux-Labs/Frontier-Autolab"
+~/.autolab-env/bin/pip install frontier-autolab
 ~/.autolab-env/bin/autolab serve      # then open http://127.0.0.1:7341
 ```
 
+The newest code from GitHub instead (needs git):
+`~/.autolab-env/bin/pip install "git+https://github.com/Cygnux-Labs/Frontier-Autolab"`.
 Or, from a checkout, with no install at all: `python3 -m autolab serve`. The app listens on this computer only and
 refuses requests from anywhere else.
 

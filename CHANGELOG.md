@@ -1,27 +1,20 @@
 # Changelog
 
-## Unreleased
-
-- **Fixed:** a dry run started from a New lab quick start named its lab and bets after the quick start's own words
-  ("a tool for worth building bookkeeping clinics"); they now name the goal.
-- The README opens on a GIF of a dry run, start to finish.
-
-## Unreleased
-
-- **Install in one line:** paste one sentence into a coding agent and it installs Frontier Autolab, checks it on the
-  free offline model and starts it, following [docs/agent-install.md](docs/agent-install.md).
-- The repository is now github.com/Cygnux-Labs/Frontier-Autolab, and `CITATION.cff` sits at its root.
-- Removed what the papers replaced: the pilot's old README, paper outline and v2 plan, and a `requirements.txt` that
-  only the pilot's API harness needed (the app has no dependencies; `harness/` asks for `anthropic` when it needs it).
-
 ## 0.2.0, the first release of the app
 
 Frontier Autolab as an app you install and run: a team of AI agents that turns a goal into a researched, judged and
 built startup, or a checked answer to one question, and proves what it claims.
 
+- **Install:** `pip install frontier-autolab`, or paste one line into a coding agent and it installs Frontier
+  Autolab, checks it on the free offline model and starts it ([docs/agent-install.md](docs/agent-install.md)). Each
+  release is tested, built, installed in a clean environment and run before it is published, with no stored token
+  ([docs/releasing.md](docs/releasing.md)).
 - **Labs.** Sixteen roles and two outside judges: research cycles of bets argued for and against from evidence, a
   Red Team, a board that picks, a built product with its tests, 24 simulated months, and real weeks whose outward
-  steps wait for your yes. Cruxes (what would change each call) and a ledger of them across cycles.
+  steps wait for your yes. Cruxes (what would change each call) and a ledger of them across cycles. Each decision
+  report lists what the board kills and what it keeps. A history lab replays 1990 to 2040 era by era; from Python,
+  `Engine.create_lab(..., briefings=[...])` gives it its briefings up front, so an experiment gives every system it
+  compares the same world ([the era test](paper/autolab/results/eras/README.md)).
 - **Questions** (`autolab ask`, or a lab with one question): an answer whose number is read by code from a verified
   claim, a percentage never given as a ratio, a search's stated total questioned, a number stated only in words sent
   back for its claim, and the source the question names preferred.

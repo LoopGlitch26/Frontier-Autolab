@@ -23,7 +23,7 @@ the new system fixes those failures.
 
 The first paper's harness (`harness/`) runs unchanged except for two options added for this test: `--client
 claude-code` (the same prompts through Claude Code on a plan, no API key) and `--briefings` (fixed briefings in place
-of the judge's). Autolab runs as a `history` lab with `target="validate"` (no product build) and a spend cap of $4 an
+of the judge's). Its era list has since moved to `autolab/eras.py`, unchanged. Autolab runs as a `history` lab with `target="validate"` (no product build) and a spend cap of $4 an
 era, the cap of the spectrum's idea labs.
 
 ## Measures

@@ -74,14 +74,16 @@ Claude Sonnet 5.5, all 504 claims across 24 labs held at their sources ([results
 
 ## Install by hand
 
-Python 3.9 or later and git. Nothing else is required.
+Python 3.9 or later. Nothing else is required.
 
 ```sh
 python3 -m venv ~/.autolab-env
-~/.autolab-env/bin/pip install "git+https://github.com/Cygnux-Labs/Frontier-Autolab"
+~/.autolab-env/bin/pip install frontier-autolab
 ~/.autolab-env/bin/autolab serve      # then open http://127.0.0.1:7341
 ```
 
+The newest code from GitHub instead (needs git):
+`~/.autolab-env/bin/pip install "git+https://github.com/Cygnux-Labs/Frontier-Autolab"`.
 Or, from a checkout, with no install at all: `python3 -m autolab serve`. The app listens on this computer only.
 
 Optional:
@@ -133,8 +135,8 @@ through the lab's record and files. How it is built, what must always hold and h
 
 ## Status
 
-0.2.0 is the first release of the app. Everything above runs and is tested (426 tests on macOS; release 0.2.0's 417
-also on Linux). Not proven yet: whether the board's picks are good businesses (sealed forecasts are scored in 2027),
+0.2.0 is the first release of the app. Everything above runs and is tested (427 tests on macOS, and on Linux in CI on
+every change). Not proven yet: whether the board's picks are good businesses (sealed forecasts are scored in 2027),
 real weeks with real customers, and Windows. What has not been run for real, and how to test it:
 [docs/not-yet-tested.md](docs/not-yet-tested.md).
 

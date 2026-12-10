@@ -7,7 +7,7 @@ agent would have read is inlined, and every file it would have written comes
 back inside XML tags that the harness parses and saves.
 """
 
-from .eras import Era
+from autolab.eras import Era
 
 DEPARTMENTS = {
     "frontier": ("Frontier Research",

@@ -1,0 +1,86 @@
+name: CI and release
+# Every pull request and push to main: the tests on the oldest and a current Python, then the package built, installed
+# in a clean environment outside the checkout and run. A tag v<version> on main also publishes that package to PyPI by
+# trusted publishing: no token is stored. docs/releasing.md has the procedure and the one-time setup.
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      matrix:
+        python: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests
+
+  build:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # the tag check below asks whether the tagged commit is on main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: A tag must match the package's version and be on main
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version=$(python -c "import configparser; c = configparser.ConfigParser(); c.read('setup.cfg'); print(c['metadata']['version'])")
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "tag $GITHUB_REF_NAME != package version v$version"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "$GITHUB_SHA is not on main"; exit 1; }
+      # only the pinned build tools are installed before the files that get published are built and uploaded
+      - run: python -m pip install setuptools==84.0.0 wheel==0.48.0 build==1.6.1
+      - run: python -m build --no-isolation
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+      # the checks below gate the publish (it needs this job to pass) but can no longer change what it publishes
+      - run: python -m pip install twine==7.0.0 && python -m twine check --strict dist/*
+      - name: Install the wheel and the sdist in clean environments and run them as a person would
+        run: |
+          cd "$RUNNER_TEMP"
+          for kind in whl tar.gz; do
+            python -m venv "clean-$kind"
+            mkdir -p "home-$kind"
+            "clean-$kind/bin/pip" install "$GITHUB_WORKSPACE"/dist/*.$kind
+            "clean-$kind/bin/python" -I -c "import autolab, sys; sys.exit('site-packages' not in autolab.__file__)"
+            HOME="$RUNNER_TEMP/home-$kind" "clean-$kind/bin/autolab" ask "How many mid-sized firms are in the first target region?" > "ask-$kind.json"
+            grep -q '"status": "completed"' "ask-$kind.json" || { cat "ask-$kind.json"; exit 1; }
+          done
+          HOME="$RUNNER_TEMP/home-whl" clean-whl/bin/autolab serve > serve.log 2>&1 &
+          pid=$!
+          for i in $(seq 30); do curl -sf -o /dev/null http://127.0.0.1:7341/ && break; sleep 1; done
+          for path in / /styles.css /app.js /vendor/lucide.min.js; do
+            curl -sf -o /dev/null "http://127.0.0.1:7341$path" || { echo "$path did not load"; cat serve.log; exit 1; }
+          done
+          kill "$pid"
+
+  pypi:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: pypi   # tags v* only, and the maintainer approves each run (docs/releasing.md)
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

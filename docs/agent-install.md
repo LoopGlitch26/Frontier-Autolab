@@ -16,26 +16,26 @@ what you are about to do.
 
 ```sh
 python3 --version   # 3.9 or later
-git --version
 ```
 
-If either is missing or Python is older than 3.9, stop and tell the person what to install (python.org or their
-package manager). Do not install it yourself.
+If Python is missing or older than 3.9, stop and tell the person what to install (python.org or their package
+manager). Do not install it yourself.
 
 ## 2. Install
 
-Ask the person first, in one line: "I'll install Frontier Autolab from GitHub into its own environment,
+Ask the person first, in one line: "I'll install Frontier Autolab from PyPI into its own environment,
 ~/.autolab-env. OK?" Then, after their yes:
 
 ```sh
 python3 -m venv ~/.autolab-env
-~/.autolab-env/bin/pip install --upgrade "git+https://github.com/Cygnux-Labs/Frontier-Autolab"
+~/.autolab-env/bin/pip install --upgrade frontier-autolab
 ```
 
-It needs nothing beyond Python. A safety layer (your own permission system, or a policy tool such as Tracekit) may
-hold the install because it comes straight from GitHub: show the person the hold's message and how to approve it, and
-after they approve, run the identical command again. Never reword the command to get past a hold. If the install does
-not finish, stop here and tell the person why.
+It needs nothing beyond Python. If pip finds no version of `frontier-autolab`, install from GitHub instead (needs
+git): `~/.autolab-env/bin/pip install --upgrade "git+https://github.com/Cygnux-Labs/Frontier-Autolab"`. A safety
+layer (your own permission system, or a policy tool such as Tracekit) may hold an install: show the person the hold's
+message and how to approve it, and after they approve, run the identical command again. Never reword the command to
+get past a hold. If the install does not finish, stop here and tell the person why.
 
 If the person prefers a checkout, `git clone` the repository and run `python3 -m autolab ...` inside it instead of
 `~/.autolab-env/bin/autolab ...`.
@@ -93,8 +93,8 @@ One question from the terminal, answered with proof, on a real model (ask the pe
 ## Update or remove
 
 ```sh
-~/.autolab-env/bin/pip install --upgrade "git+https://github.com/Cygnux-Labs/Frontier-Autolab"   # update
-rm -rf ~/.autolab-env                                                                            # remove the app
+~/.autolab-env/bin/pip install --upgrade frontier-autolab   # update
+rm -rf ~/.autolab-env                                      # remove the app
 ```
 
 The person's labs and keys are in `~/.autolab`; remove that only if they ask.

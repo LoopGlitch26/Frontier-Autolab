@@ -5,8 +5,7 @@ import json
 import pathlib
 import re
 
-from harness.eras import ERAS
-
+from .eras import ERAS
 from .keys import CATALOG
 from .sim import LOADED, OVERHEAD, RECRUITING
 from .worlds import CHANNELS, LAYERS, SEGMENTS

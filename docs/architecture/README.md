@@ -24,7 +24,7 @@ team's working document: change it in the same commit as the code it describes.
 | --- | --- | --- |
 | Daemon | `autolab/daemon.py`, `__main__.py` | One local server (`python3 -m autolab serve`). Serves the page, the API and a live event stream; every client is a view of the same labs |
 | Engine | `autolab/engine.py` | Runs a lab: research cycles (briefing, baseline, department memos, bets tested by idea agents, Red Team, board, judge), deepening, the simulation (`operate`), real weeks (`run_week`) and working sessions that build the product |
-| Organization | `autolab/org.py` | The roles, their briefs, skills and prompts; the judges that check them |
+| Organization | `autolab/org.py`, `eras.py` | The roles, their briefs, skills and prompts; the judges that check them; the nine eras a history lab replays |
 | Providers | `autolab/providers.py`, `keys.py` | Turn (system, prompt) into text and a cost: Claude Code on the person's login, Anthropic and OpenAI-compatible APIs, local models, and an offline stand-in for dry runs |
 | Simulation | `autolab/sim.py` | A pick run month by month: a referee model judges rates, code computes money and customers |
 | Evidence | `autolab/web.py`, `data.py`, `forecast.py` | Pages fetched and saved so quotes are checked against them; numbers computed by code from public data; probabilities checked against outcomes |
@@ -32,7 +32,7 @@ team's working document: change it in the same commit as the code it describes.
 | Record | `autolab/db.py`, `store.py` | Labs, agents, tasks, claims, the timeline, approvals and spending in SQLite; files in each lab's workspace |
 | Proofs | `formal/` | The simulation's rules and the spend book, proved in Lean 4 and checked against the Python |
 | Claims | `autolab/proof.py` | Checks what a role says happened against records it could not write: proven, unproven or failed |
-| Paper harness | `harness/` | The research testbed behind the paper (eras 1990 to 2040); separate from the product |
+| Paper harness | `harness/` | The pilot's research testbed (eras 1990 to 2040, from `autolab/eras.py`); not in the installed package |
 | MMM-style bench | `autolab/bench.py` (`python -m autolab mmm-bench`) | Each model runs one lab per Make Me a Million-Bench sector under its rules, from research to a built product to 24 simulated months, in its own data folder; a leaderboard like theirs, with behaviour from the record |
 
 ## What must always hold
