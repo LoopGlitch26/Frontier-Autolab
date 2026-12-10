@@ -1,13 +1,16 @@
 """Question mode (target="question"): one question in, one answer out, through the same research tools, checks, record
 and signing as a bet (12-06); a number in an answer is read by code from a claim,
 never typed by the agent."""
+import os
 import pathlib
 import tempfile
 import unittest
+from unittest import mock
 
-from autolab import org
+from autolab import org, store
 from autolab.db import DB, Bus
 from autolab.engine import Engine
+from autolab.store import held_elsewhere, hold_folder
 from tests.test_long_runs import drive
 
 QUESTION = "How many mid-sized firms are in the fixture data?"
@@ -17,10 +20,96 @@ class QuestionTests(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
+        self.tmp = tmp.name
         self.engine = Engine(DB(f"{tmp.name}/t.db"), Bus(), tmp.name)
         self.lab = self.engine.create_lab(QUESTION, model="dry", target="question", independence="independent",
                                           cycles=1, spend_cap=2.0)
         self.assertEqual(drive(self.engine, self.lab, []), "finished")
+
+    def test_the_app_s_lab_list_leaves_a_question_lab_out(self):
+        """A question lab broke the app's whole list (`_stages` had no stages for it): after `autolab ask`, as the
+        install guide has it, the page's GET /api/labs answered 404."""
+        self.assertEqual(self.engine.labs(), [])
+
+    def mid_run(self):
+        """The lab as a stage leaves it while it runs (`_start_job`): running, under a run, resumable."""
+        self.engine._set_lab(self.lab, status="running", run="run_mid",
+                             resume={"stage": "research", "before": {}, "resumes": 0})
+
+    def resumed(self):
+        return any(e["body"].get("title") == "Resumed after a restart"
+                   for e in self.engine.db.all("SELECT body FROM timeline WHERE lab_id = ?", self.lab))
+
+    @unittest.skipIf(store.fcntl is None, "no fcntl on Windows: labs aren't locked there")
+    def test_an_engine_beside_the_app_holds_its_lab_from_the_start(self):
+        beside = Engine(DB(f"{self.tmp}/t.db"), Bus(), self.tmp, take_over=False)  # as `autolab ask` builds it
+        lab = beside.create_lab(QUESTION, model="dry", target="question", independence="independent", cycles=1,
+                                spend_cap=2.0)
+        self.assertTrue(held_elsewhere(pathlib.Path(self.tmp) / "labs" / lab))
+        self.assertEqual(drive(beside, lab, []), "finished")
+
+    @unittest.skipIf(store.fcntl is None, "no fcntl on Windows: labs aren't locked there")
+    def test_an_app_starting_before_the_ask_s_lab_runs_leaves_it(self):
+        """The lock is taken before the row says the lab runs: an app starting between the row and the lab's first
+        step would otherwise take it over."""
+        beside = Engine(DB(f"{self.tmp}/t.db"), Bus(), self.tmp, take_over=False)
+        apps = []
+        with mock.patch.object(beside, "_launch", side_effect=lambda lab_id, stage: apps.append(
+                Engine(DB(f"{self.tmp}/t.db"), Bus(), self.tmp))):
+            lab = beside.create_lab(QUESTION, model="dry", target="question", independence="independent", cycles=1,
+                                    spend_cap=2.0)
+        self.assertEqual(beside._lab(lab)["status"], "running")
+        self.assertFalse([e for e in beside.db.all("SELECT body FROM timeline WHERE lab_id = ?", lab)
+                          if e["body"].get("title") in ("Resumed after a restart", "Lab stopped")])
+        self.assertEqual(apps[0].threads, {})
+
+    def test_the_app_leaves_a_lab_its_command_finished_as_the_app_started(self):
+        """The app read the running labs, then each lock: an ask that finished and let go in between left a stale row,
+        and the app ran the finished lab again."""
+        self.mid_run()
+
+        def let_go(app, lab_id):  # the ask finishes the lab and ends just as the app checks its lock
+            self.engine._set_lab(lab_id, status="review")
+            return False
+        with mock.patch.object(Engine, "_run_elsewhere", autospec=True, side_effect=let_go):
+            Engine(DB(f"{self.tmp}/t.db"), Bus(), self.tmp)
+        self.assertEqual(self.engine._lab(self.lab)["status"], "review")
+        self.assertFalse(self.resumed())
+
+    @unittest.skipIf(store.fcntl is None, "no fcntl on Windows: labs aren't locked there")
+    def test_a_lab_folder_that_can_t_be_opened_is_held_by_no_one(self):
+        """The app started by checking each running lab's folder: one it couldn't open (permissions, or removed
+        meanwhile) stopped the app from starting."""
+        with mock.patch("autolab.store.os.open", side_effect=PermissionError(13, "Permission denied")):
+            self.assertFalse(held_elsewhere(pathlib.Path(self.tmp) / "labs" / self.lab))
+
+    @unittest.skipIf(store.fcntl is None, "no fcntl on Windows: labs aren't locked there")
+    def test_the_app_leaves_a_lab_alone_while_the_command_running_it_lives(self):
+        self.mid_run()
+        held = hold_folder(pathlib.Path(self.tmp) / "labs" / self.lab)  # the `autolab ask` running it
+        self.addCleanup(os.close, held)
+        app = Engine(DB(f"{self.tmp}/t.db"), Bus(), self.tmp)  # the app starting meanwhile
+        self.assertEqual(self.engine._lab(self.lab)["status"], "running")
+        self.assertFalse(self.resumed())
+        self.assertEqual(app.threads, {})
+
+    def test_the_app_takes_over_a_lab_whose_command_ended(self):
+        """An ask killed mid-run, or a spectrum stopped mid-question and run again: nobody holds the lab, so it is
+        resumed like any other (skipping every question lab left a rerun spectrum waiting an hour, then failing)."""
+        self.mid_run()
+        app = Engine(DB(f"{self.tmp}/t.db"), Bus(), self.tmp)
+        self.assertTrue(self.resumed())
+        self.assertEqual(drive(app, self.lab, []), "finished")
+
+    @unittest.skipIf(store.fcntl is None, "no fcntl on Windows: labs aren't locked there")
+    def test_the_usage_limit_watcher_leaves_a_lab_another_process_runs(self):
+        self.engine._set_lab(self.lab, status="stopped", resume={"stage": "research", "ended": {"next_try": 1}})
+        held = hold_folder(pathlib.Path(self.tmp) / "labs" / self.lab)
+        with mock.patch.object(self.engine, "continue_stage") as continued:
+            self.assertEqual(self.engine._limit_due(now=10), [])
+            os.close(held)  # the command ended
+            self.assertEqual(self.engine._limit_due(now=10), [self.lab])
+        continued.assert_called_once_with(self.lab)
 
     def test_a_question_gets_an_answer_whose_number_code_read_from_a_claim(self):
         r = self.engine.question_result(self.lab)
@@ -239,6 +328,25 @@ class AskCommandTests(unittest.TestCase):
         out = json.loads(done.stdout)
         self.assertEqual((out["status"], out["question"]), ("completed", QUESTION))
         self.assertIsNotNone(out["value"])
+
+    def test_an_ask_leaves_the_labs_an_app_is_running_alone(self):
+        """`autolab ask` built an engine that resumed or stopped every lab the app was running on the same folder."""
+        import subprocess
+        import sys
+        with tempfile.TemporaryDirectory() as tmp:
+            app = Engine(DB(f"{tmp}/autolab.db"), Bus(), tmp)
+            lab = app.create_lab("a market for dental clinics", model="dry", world="sim", target="research",
+                                 independence="independent", cycles=1, spend_cap=2.0)
+            self.assertEqual(drive(app, lab, []), "finished")
+            app._set_lab(lab, status="running")  # as if the app were running it now
+            done = subprocess.run([sys.executable, "-W", "ignore", "-m", "autolab", "ask", QUESTION, "--data", tmp,
+                                   "--seconds", "120"], capture_output=True, text=True, timeout=180,
+                                  cwd=pathlib.Path(__file__).resolve().parents[1],
+                                  env={**os.environ, "AUTOLAB_TRACEKIT": "0", "AUTOLAB_AUTO_CONTINUE": "0"})
+            self.assertEqual(done.returncode, 0, done.stderr)
+            self.assertEqual(app._lab(lab)["status"], "running")
+            Engine(DB(f"{tmp}/autolab.db"), Bus(), tmp)  # the check can see a take-over: the app restarting does
+            self.assertEqual(app._lab(lab)["status"], "stopped")
 
 
 if __name__ == "__main__":

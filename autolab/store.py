@@ -6,12 +6,18 @@ total is recomputed in code (subscore sum x 2) next to the total the judge repor
 """
 
 import csv
+import errno
 import json
 import os
 import pathlib
 import re
 
 from .eras import ERAS
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -24,6 +30,40 @@ def data_home():
     if (ROOT / ".git").exists():
         return ROOT / ".autolab"
     return pathlib.Path.home() / ".autolab"
+
+
+def hold_folder(path):
+    """Takes the kernel's lock on a folder for as long as the returned descriptor stays open: the app's data folder
+    (one app per folder), or a lab's folder (one process runs a lab). None when another process holds it. The kernel
+    holds it, so it ends with the process however that ends, and removing or replacing a file can't lift it."""
+    if fcntl is None:  # lean: no fcntl on Windows, so nothing is held there; Windows is not yet tested
+        return -1
+    fd = os.open(path, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError as e:
+        if e.errno in (errno.EWOULDBLOCK, errno.EAGAIN, errno.EACCES):
+            os.close(fd)
+            return None
+        # lean: a filesystem that can't lock (some network drives) runs unguarded, as every copy did before 0.2.1
+    return fd
+
+
+def held_elsewhere(path):
+    """Whether another process holds the folder's lock (`hold_folder`); a quick try, let go at once. A folder that
+    can't be opened (its permissions, or removed meanwhile) is held by no one: the app must still start."""
+    if fcntl is None or not pathlib.Path(path).is_dir():
+        return False
+    try:
+        fd = hold_folder(path)
+    except OSError:
+        return False
+    if fd is None:
+        return True
+    os.close(fd)
+    return False
+
+
 ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 
 # (file stem, label, role), in reading order

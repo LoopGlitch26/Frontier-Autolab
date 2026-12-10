@@ -41,10 +41,14 @@ It listens on 127.0.0.1 only, refuses a non-local Host (DNS rebinding) and a cro
 only JSON bodies on POST, so a web page elsewhere can neither read the lab nor act on it.
 """
 
+import errno
+import http.client
 import json
+import os
 import pathlib
 import re
 import time
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlparse
 
@@ -53,7 +57,7 @@ from .db import DB, Bus
 from .engine import Engine
 from .keys import CATALOG, is_local
 from .providers import ProviderError, list_models
-from .store import ROOT, Store, data_home
+from .store import ROOT, Store, data_home, hold_folder
 
 UI = pathlib.Path(__file__).resolve().parent / "ui"
 STATIC = {
@@ -302,20 +306,63 @@ def make_handler(store, engine, bus):
 def make_server(port=7341, store=None, engine=None, data_dir=None, mock_delay=0.0):
     data = pathlib.Path(data_dir) if data_dir else data_home()
     data.mkdir(parents=True, exist_ok=True)
-    if engine is None:
-        engine = Engine(DB(data / "autolab.db"), Bus(), data, mock_delay=mock_delay)
-    server = ThreadingHTTPServer(("127.0.0.1", port), make_handler(store or Store(), engine, engine.bus))
+    # the port first: the engine resumes or stops the labs that were running as it starts, so a port that another
+    # program holds must fail before it
+    server = ThreadingHTTPServer(("127.0.0.1", port), BaseHTTPRequestHandler)
+    try:
+        if engine is None:
+            engine = Engine(DB(data / "autolab.db"), Bus(), data, mock_delay=mock_delay)
+    except BaseException:
+        server.server_close()
+        raise
+    server.RequestHandlerClass = make_handler(store or Store(), engine, engine.bus)
     server.daemon_threads = True
     server.engine = engine
     return server
 
 
-def serve(port=7341):
-    server = make_server(port, mock_delay=0.4)  # a dry run paced so a person can watch it work
-    print(f"Frontier Autolab on http://localhost:{port}  (Ctrl+C to stop)")
+def _port_taken(port):
+    """What to say when another program holds the port. An older Frontier Autolab, which took no lock, is used or
+    stopped, never joined by a second copy on another port."""
     try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))  # this computer, never a proxy
+        with opener.open(f"http://127.0.0.1:{port}/", timeout=2) as reply:
+            page = reply.read(4096)
+    except (OSError, ValueError, http.client.HTTPException):  # not a web server at all: an SSH banner, say
+        page = b""
+    if b"<title>Frontier Autolab</title>" in page:
+        return f"Frontier Autolab is already running at http://127.0.0.1:{port}. Open that address, or stop it first."
+    return f"Port {port} is in use by another program. Start with --port {port + 1}, or another free port."
+
+
+def serve(port=7341):
+    """One copy per data folder: a second one would resume the labs the first is running, and each would keep its own
+    count of the money in flight. Its first line says where it runs, or why it doesn't."""
+    data = data_home()
+    data.mkdir(parents=True, exist_ok=True)
+    note = data / "serving.txt"  # where the running copy is, for a second one to say; the lock is on the folder
+    folder = hold_folder(data)
+    if folder is None:
+        where = (note.read_text().strip() if note.is_file() else "") or "its address isn't written yet"
+        raise SystemExit(f"Frontier Autolab is already running on {data}: {where}. Open that address, or stop that "
+                         "copy before starting another.")
+    try:
+        note.write_text("")  # a copy that ended left its address here
+        try:
+            server = make_server(port, data_dir=data, mock_delay=0.4)  # a dry run paced so a person can watch it work
+        except OSError as e:
+            if e.errno != errno.EADDRINUSE:
+                raise
+            raise SystemExit(_port_taken(port)) from None
+        where = f"http://127.0.0.1:{server.server_address[1]} (pid {os.getpid()})"
+        note.write_text(where + "\n")
+        print(f"Frontier Autolab on {where}; Ctrl+C to stop", flush=True)  # flushed: a log file is read while it runs
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
     finally:
-        server.server_close()
+        if folder >= 0:
+            os.close(folder)

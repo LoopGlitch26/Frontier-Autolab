@@ -1829,7 +1829,7 @@ class WeekTests(unittest.TestCase):
         self.assertEqual([o["id"] for o in ops["offers"]], ["O1"])  # the same product to the same group is one offer
         self.assertIn("The Record", {x["by"] for x in ops["playbook"]})
         self.assertEqual(lab["build"]["status"], "done")  # the engineers built toward the blocker
-        self.assertTrue(lab["build"]["tests"]["passed"])
+        self.assertTrue(lab["build"]["tests"]["passed"], lab["build"]["tests"]["output"])
         self.assertTrue(any(d.startswith("engineers worked toward 1 targets") for d in ops["weeks"][1]["done"]))
         self.assertEqual(ops["plan"]["build_focus"], [{"target": "the blocker buyers named", "share": 1}])
 

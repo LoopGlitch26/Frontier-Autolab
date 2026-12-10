@@ -103,7 +103,8 @@ def main():
     q.add_argument("question")
     q.add_argument("--model", default="dry", help="dry, or a provider:model reference")
     q.add_argument("--budget", type=float, default=2.0, help="dollars of model spend it may use; it never asks for more")
-    q.add_argument("--data", help="the folder its lab is kept in (default: the app's own, so it shows in the app)")
+    q.add_argument("--data", help="the folder its lab is kept in (default: the app's own; the app's page doesn't list "
+                                  "questions yet)")
     q.add_argument("--seconds", type=int, default=3600, help="how long to wait for the answer")
     c = sub.add_parser("check-claim", help="whether a source really holds a number or a passage someone cites; prints "
                                            "the verdict as JSON (no model is asked)")
@@ -127,7 +128,7 @@ def main():
         from .store import data_home
         data = pathlib.Path(a.data) if a.data else data_home()
         data.mkdir(parents=True, exist_ok=True)
-        engine = Engine(DB(str(data / "autolab.db")), Bus(), str(data))
+        engine = Engine(DB(str(data / "autolab.db")), Bus(), str(data), take_over=False)  # the app may be running
         lab = engine.create_lab(a.question, model=a.model, target="question", independence="independent", cycles=1,
                                 spend_cap=a.budget)
         bench.wait(engine, lab, True, a.seconds)  # answers "raise the cap?" with no, as the bench does

@@ -53,7 +53,10 @@ not reserve the name, so publish soon after adding it.
    then approve it (Review deployments).
 4. Check it as a person would: pypi.org/project/frontier-autolab shows the version, and in a fresh environment
    `pip install frontier-autolab==<version>` then `autolab ask "How many mid-sized firms are in the first target region?"`
-   prints `"status": "completed"`.
+   prints `"status": "completed"`. Then give a fresh coding agent only the README's one line, with HOME set to an
+   empty folder: it should install this version, answer the free question, start the app and give the address from
+   the app's own first line, and that app's lab list (`/api/labs`) answers 200. The first such run, after 0.2.0,
+   found what 0.2.1 fixes.
 5. Publish the GitHub release with the changelog section as its notes: `gh release create v<version> --notes-file <file>`.
 6. Check every other place that names a version or an install line: README, [install.md](install.md),
    [agent-install.md](agent-install.md), `CITATION.cff`, and the paper.

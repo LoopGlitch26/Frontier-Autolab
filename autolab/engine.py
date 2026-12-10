@@ -32,6 +32,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from . import claimcheck, data, org, proof, sandbox, security, sim, tracekit_link
 from .db import new_id
 from .compute import check_compute, describe, run_tests_elsewhere
+from .store import held_elsewhere, hold_folder
 from .keys import CATALOG, KeyStore, is_local
 from .providers import SEARCH_MODEL, AnthropicAPI, ClaudeCode, Mock, ProviderError, UsageLimit, make_provider
 from .web import DRY_RUN_DATA, DRY_RUN_PAGES, LiveWeb, OfflineWeb, claude_code_search
@@ -550,8 +551,13 @@ def short(value, limit=600):
 
 
 class Engine:
-    def __init__(self, db, bus, data_dir, providers=None, live_web=None, mock_delay=0.0):
+    def __init__(self, db, bus, data_dir, providers=None, live_web=None, mock_delay=0.0, take_over=True):
+        """take_over: this engine is the app (`autolab serve`, one per data folder), so it resumes or stops the labs
+        that were running when the app last stopped, and continues paused stages. `autolab ask` passes False: it runs
+        only its own question, beside an app that may be running the other labs, and holds that lab's lock while it
+        runs, so the app leaves the lab alone until the command ends."""
         self.db, self.bus, self.data = db, bus, pathlib.Path(data_dir)
+        self.take_over, self.owned = take_over, {}  # lab id -> the descriptor holding its folder's lock (_own)
         self.keys = KeyStore(self.data)
         self.mock_delay = mock_delay
         self.providers = providers or {}  # provider id -> factory(model id), to stand in for a provider in tests
@@ -568,7 +574,14 @@ class Engine:
         self.final_turn = {}  # task id -> whether its agent's current turn is its last (_answer)
         self._replays = {}    # a computed claim's (script, replies, image, number) -> whether its re-run held
         self.continue_lock = threading.Lock()  # one continue_stage at a time: the watcher, the bench and the person
+        if not take_over:
+            return
         for lab in self.db.all("SELECT * FROM labs WHERE status IN ('running', 'needs_input', 'stopping')"):
+            if self._run_elsewhere(lab["id"]):
+                continue
+            lab = self._lab(lab["id"])  # read again: a command that just let go of it may have finished it
+            if lab["status"] not in ("running", "needs_input", "stopping"):
+                continue
             job = lab.get("resume") or {}
             looping = job.get("resumes", 0) >= MAX_RESUMES  # the app keeps dying in this stage: don't start it again
             if lab["status"] != "stopping" and job.get("stage") in RESUMABLE and lab.get("run") and not looping:
@@ -596,7 +609,8 @@ class Engine:
         now, done = time.time() if now is None else now, []
         for lab in self.db.all("SELECT id, resume FROM labs WHERE status = 'stopped' AND resume IS NOT NULL"):
             ended = (lab["resume"] or {}).get("ended")
-            if isinstance(ended, dict) and ended.get("next_try") and now >= ended["next_try"]:
+            if isinstance(ended, dict) and ended.get("next_try") and now >= ended["next_try"] \
+                    and not self._run_elsewhere(lab["id"]):
                 try:
                     self.continue_stage(lab["id"])
                     done.append(lab["id"])
@@ -635,6 +649,7 @@ class Engine:
 
         def make():
             lab_id = new_id("lab")
+            self._own(lab_id)  # before the row says it runs: an app starting now must not take it over
             self.db.insert("labs", id=lab_id, goal=goal.strip(), world=world, status="running", provider=provider,
                            model=model, target=target, independence=independence, spend_cap=float(spend_cap), compute=compute,
                            cycles_total=len(plan), title=goal.strip()[:80], playbook=self._founder_lessons())
@@ -672,7 +687,8 @@ class Engine:
 
     def labs(self):
         out = []
-        for lab in self.db.all("SELECT * FROM labs ORDER BY created DESC"):
+        # the page has no view of a question lab yet: `autolab ask` prints its answer in the terminal
+        for lab in self.db.all("SELECT * FROM labs WHERE target != 'question' ORDER BY created DESC"):
             best = self.db.one("SELECT MAX(score) AS s FROM tasks WHERE lab_id = ?", lab["id"])["s"]
             cycles = self.db.all("SELECT * FROM cycles WHERE lab_id = ? ORDER BY k", lab["id"])
             stages = self._stages(lab, cycles)
@@ -1848,6 +1864,18 @@ class Engine:
         it began, so a resumed run starts from the same place."""
         self._set_lab(lab_id, resume={"stage": stage, "before": before, "resumes": 0}, run=new_id("run"))
         self._launch(lab_id, stage)
+
+    def _own(self, lab_id):
+        """An engine beside the app (take_over=False) holds the lab's folder lock from before its row says it runs
+        (create_lab) until the process ends, so the app neither takes it over nor continues it meanwhile."""
+        if not self.take_over and lab_id not in self.owned:
+            folder = self.data / "labs" / lab_id
+            folder.mkdir(parents=True, exist_ok=True)
+            self.owned[lab_id] = hold_folder(folder)
+
+    def _run_elsewhere(self, lab_id):
+        """Whether another process, an `autolab ask` beside the app, is running this lab now."""
+        return held_elsewhere(self.data / "labs" / lab_id)
 
     def _launch(self, lab_id, stage):
         thread = threading.Thread(target=self._job, args=(lab_id, stage), daemon=True, name=f"{stage}-{lab_id}")

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Frontier Autolab: a proof-carrying organization of AI agents for researching, judging and building startups"
 type: software
-version: 0.2.0
+version: 0.2.1
 authors:
   - family-names: Ghosh
     given-names: Bravish

@@ -28,7 +28,7 @@ Ask the person first, in one line: "I'll install Frontier Autolab from PyPI into
 
 ```sh
 python3 -m venv ~/.autolab-env
-~/.autolab-env/bin/pip install --upgrade frontier-autolab
+~/.autolab-env/bin/pip install --upgrade "frontier-autolab>=0.2.1"
 ```
 
 It needs nothing beyond Python. If pip finds no version of `frontier-autolab`, install from GitHub instead (needs
@@ -56,14 +56,18 @@ Start it so it keeps running after your step ends: with your own background-run 
 
 ```sh
 mkdir -p ~/.autolab
-nohup ~/.autolab-env/bin/autolab serve > ~/.autolab/serve.log 2>&1 &   # http://127.0.0.1:7341, this computer only
-echo $! > ~/.autolab/serve.pid
+nohup ~/.autolab-env/bin/autolab serve < /dev/null > ~/.autolab/serve.log 2>&1 &   # this computer only
 ```
 
-Then check it answers: `curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:7341/` prints `200` within a few
-seconds. If it doesn't, read the last lines of `~/.autolab/serve.log`; if port 7341 is taken ("Address already in
-use"), start it again with `--port 7342` and use that port below. Then tell the person to open
-http://127.0.0.1:7341 (or open it for them if they ask), and how to stop it: `kill $(cat ~/.autolab/serve.pid)`.
+After a few seconds, read the line it printed that starts with `Frontier Autolab` or `Port` (your tool's output, or
+`~/.autolab/serve.log`). Go by that line only: another program may answer on the port.
+
+- `Frontier Autolab on http://127.0.0.1:7341 (pid N); ...`: it runs. Tell the person to open that address (or open it
+  for them if they ask), and how to stop it: `kill N`.
+- `Frontier Autolab is already running ...`: the person already has it running. Use the address the line gives and
+  start nothing else.
+- `Port 7341 is in use by another program. ...`: start it again with `--port 7342` and read that line again.
+- No such line: show the person the last lines and stop.
 
 ## 5. Show the person how to use it
 

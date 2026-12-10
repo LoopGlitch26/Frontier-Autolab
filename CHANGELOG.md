@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.2.1
+
+- **A lab is run by one copy of the app.** A second `autolab serve` on the same labs used to resume or stop the labs
+  the first was running before it even tried its port, and with another port it ran them a second time, each copy
+  keeping its own count of the money in flight. Now it stops at once and says where the first one runs. A port held
+  by an older Frontier Autolab is named as such; one held by another program stops it before it touches a lab, with
+  the port to try instead; so does a program that isn't a web server at all.
+- **`autolab ask` leaves the app's labs alone.** It built an engine that resumed or stopped every lab the app was
+  running on the same folder; now it runs only its own question, and holds that lab's lock while it runs, so the app
+  (starting, or continuing a stage after a usage limit) leaves the lab to it. A lab nobody holds, such as an ask that
+  was killed, is resumed like any other; a question an ask left paused at a usage limit is then finished by the app
+  within its budget, and its answer is in the lab's folder (the page doesn't list questions yet).
+- **The app's lab list works after `autolab ask`.** A question lab made the list fail (404), so following the install
+  guide (a free question, then the app) left an empty, broken lab list. The page has no view of a question lab yet:
+  its answer stays in the terminal.
+- **`autolab serve` says where it runs:** its first line gives the address and its process id, and reaches a log file
+  at once (it used to stay in a buffer). The agent install guide goes by that line, not by whatever answers on the
+  port, and stops the app by that process id.
+- The release tag command tags the release pull request's merge commit, and only once it is merged
+  ([docs/releasing.md](docs/releasing.md)).
+
 ## 0.2.0, the first release of the app
 
 Frontier Autolab as an app you install and run: a team of AI agents that turns a goal into a researched, judged and
