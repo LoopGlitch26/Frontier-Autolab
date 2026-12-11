@@ -54,6 +54,10 @@ number is computed by code, and the whole record can be verified offline by anyo
 <td valign="top"><img src="docs/images/evidence.png" alt="A lab's evidence"><br><b>Every claim, checked.</b> Quotes found in saved sources, numbers computed from datasets, findings tied to the claims they rest on.</td>
 <td valign="top"><img src="docs/images/agents.png" alt="Asking an agent"><br><b>Ask any agent.</b> Answers come from the lab's record with each claim marked proven; with Tracekit installed, every stage is signed.</td>
 </tr>
+<tr>
+<td valign="top"><img src="docs/images/roles.png" alt="The Roles screen"><br><b>Shape the team.</b> Sixteen roles and two judges: edit a role's job or model, turn one off, or add your own.</td>
+<td valign="top"><img src="docs/images/providers.png" alt="The Providers screen"><br><b>Bring your own model.</b> Claude Code on your own login, an Anthropic, OpenAI, Gemini or OpenRouter key, or a local model. Keys stay on this computer.</td>
+</tr>
 </table>
 
 <p align="center"><img src="docs/images/results.png" alt="A lab's results" width="760"><br><b>Results.</b> How the agents behaved, counted from the record; the pick, its fact sheet and what moved it.</p>
